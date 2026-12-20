@@ -57,6 +57,8 @@ header p{font-size:clamp(16px,2vw,20px);max-width:32em;margin:0 auto 28px;opacit
 .node svg{width:100%;height:100px;display:block;margin-bottom:8px}
 .node b{font:800 16px Archivo,"Noto Sans TC",sans-serif;display:block}
 .node small{color:rgba(255,255,255,.6);font-size:13px}
+.node.wide{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-top:12px;padding-bottom:12px}
+.node.wide svg{flex:none;width:176px;height:112px;margin:0}.node.wide b{font-size:19px}.node.wide small{display:block;font-size:14px;margin-top:2px}
 .iso-wrap{height:min(78vh,640px);perspective:1600px}
 .iso{position:absolute;left:50%;top:50%;width:300px;height:460px;margin:-230px 0 0 -150px;transform-style:preserve-3d}
 .ly{position:absolute;inset:0;transform-style:preserve-3d}
@@ -104,13 +106,14 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:8px;padding-top:68px}
  .feat span{font-size:15px}.feat.old{display:none}.ch h2{margin-bottom:12px}
  .art,.iso-wrap{height:min(46vh,400px)}
- .nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.node{padding:10px}.node svg{height:52px;margin-bottom:4px}
+ .nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.node{padding:8px 10px}.node svg{height:38px;margin-bottom:2px}.node b{font-size:15px;line-height:1.35}.node small{display:block;font-size:12px;line-height:1.35}
+ .node.wide{padding:4px 10px;gap:2px}.node.wide svg{width:92px;height:62px}.node.wide b{font-size:15px}.node.wide small{font-size:12px;margin:0}
 }
 /* 網路章節 */
 .ng{opacity:.15;transition:opacity .6s}.s0 .ng{opacity:1}
 .nbar{transform-box:fill-box;transform-origin:center;transform:scaleX(.04);transition:transform .9s cubic-bezier(.2,1.3,.4,1)}.s0 .nbar{transform:none}
 .nx{opacity:0;transition:opacity .6s}.n1x{transition:opacity .6s}
-.s1 .n1,.s2 .n2,.s3 .n3{opacity:1}.s1 .n1x{opacity:0}
+.s1 .n1,.s2 .n2,.s3 .n3,.s4 .n4,.s5 .n5{opacity:1}.s1 .n1x{opacity:0}
 .pk{fill:none;stroke-dasharray:0 26;stroke-linecap:round;animation:pk 1.2s linear infinite}.pk.rv{animation-direction:reverse}
 @keyframes pk{to{stroke-dashoffset:-26}}
 @media(prefers-reduced-motion:reduce){.flow,.hint i,.pk{animation:none}.feat,.node,.ruler b,.ng,.nx,.n1x,.nbar{transition:none}}
@@ -199,7 +202,7 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
  </div>
 </div>
 
-<div class="ch" id="compute" data-steps="6">
+<div class="ch" id="compute" data-steps="7">
  <div class="stage">
   <div>
    <p class="kicker">第三層・運算</p>
@@ -210,15 +213,15 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
  </div>
 </div>
 
-<div class="ch light" id="net" data-steps="4">
+<div class="ch light" id="net" data-steps="6">
  <div class="band" aria-hidden="true"></div>
  <div class="stage">
   <div>
    <p class="kicker">第四層・網路</p>
-   <h2>一條 10G 骨幹，<br>串起全部。</h2>
+   <h2>一條 10G 骨幹，<br>再加 25G 專線。</h2>
    <div class="feats"></div><div class="dots"></div>
   </div>
-  <svg class="art" id="netart" viewBox="0 0 520 462" role="img" aria-label="抽象的網路示意圖：中間一條橫的 10G 骨幹，上面掛著機櫃叢集和 NAS，下面掛著四台運算節點；NAS 那條線比較粗，代表 20G 聚合；最後每台伺服器側邊各亮起一個綠色的遠端管理口"></svg>
+  <svg class="art" id="netart" viewBox="0 0 520 462" role="img" aria-label="抽象的網路示意圖：中間一條橫的 10G 骨幹，上面掛著機櫃叢集和 NAS，下面掛著五組運算節點，包含一對 DGX Spark；NAS 那條線比較粗，代表 20G 聚合；機櫃另有一條紫色的 25G 專線接上骨幹；兩台伺服器之間、兩台 DGX Spark 之間各有一小段紫色的短線，代表不經過骨幹的點對點直連；最後每台伺服器側邊各亮起一個綠色的遠端管理口"></svg>
  </div>
 </div>
 
@@ -256,7 +259,7 @@ const R740_BAYS=24;
 const FEATS={
  rack:[
   ["PowerEdge R740xd ・ 主力",`前面整排 ${R740_BAYS} 個 2.5 吋硬碟槽。256GB 記憶體，跑大部分虛擬機，還插著 T4、A2000 等幾張推論卡。`],
-  ["PowerEdge R540 ・ 備份機","前面 8 個 3.5 吋硬碟槽，系統碟雙碟鏡像，專門接住其他機器的備份，走 10G 網路。"],
+  ["PowerEdge R540 ・ 備份機","前面 8 個 3.5 吋硬碟槽，系統碟雙碟鏡像，專門接住其他機器的備份，走 10G 和 25G 網路。"],
   ["PowerEdge T140 ・ 補位","直立塔小兵。三台統一 Proxmox 版本後組成叢集，一台倒了其他還能接手。"],
   ["每晚自動備份","主力機的虛擬機每晚備份到備份機，留存分四層：每天 20 份、每週留 3 個月、每月留 1 年、每年留 3 份。"],
   ["PowerEdge XE2420 ×3 ・ 即將上架","短機身的 2U 邊緣伺服器，連接埠和硬碟都從正面進出。每台雙路 Xeon Gold 6226、64–128GB 記憶體，BOSS 開機卡加一顆 800GB SAS SSD。滑軌還在等貨，到了就上架。"]],
@@ -279,14 +282,17 @@ const FEATS={
   ["Mac Studio M4 Max","128GB 統一記憶體，本地跑中大型語言模型很順。"],
   ["Mac mini M4","安靜省電，接手各種常駐服務的新家。"],
   ["EPYC 7542 工作站","128GB 記憶體配 3080 Ti，專門跑 ComfyUI 生圖。"],
-  ["R740xd 裡的推論卡","兩張 T4、一張 A2000，跑語音辨識、語音合成和向量檢索這類小而多的活。"]],
+  ["R740xd 裡的推論卡","兩張 T4、一張 A2000，跑語音辨識、語音合成和向量檢索這類小而多的活。"],
+  ["DGX Spark ×2","兩台巴掌大的 GB10 小主機，各有 128GB 統一記憶體和 1TB SSD。用 ConnectX-7 直接對接成一組，待在機櫃裡本地跑大型語言模型。"]],
  net:[
   ["10G 骨幹","機櫃叢集、NAS、運算節點，全都接在同一條 10G 骨幹上。"],
   ["NAS 走 20G 聚合","總站那台 NAS 用兩條線綁成一條粗管子，大家同時來讀寫也不塞車。"],
-  ["運算節點各自接上","工作站與 Mac 各接各的線，搬大模型和跑備份不用搶路。"],
+  ["25G 專網","備份機用一條 25G 接上核心，和主力機之間再另外拉一條 25G。每晚的備份走這條專用道，不佔骨幹。"],
+  ["點對點直連","有兩組機器不經過交換器，直接對接：主力機和備份機那條 25G，還有兩台 DGX Spark 之間的 ConnectX-7 高速直連。"],
+  ["運算節點各自接上","工作站、Mac 和 DGX Spark 各接各的線上骨幹，搬大模型不用搶路。"],
   ["遠端管理口","每台伺服器都有獨立的遠端管理口，當機也能從遠端開機、看畫面救援。"]]
 };
-const NODES=[["W680","13700K・192GB・72GB GPU"],["9950X3D","主力桌機"],["Mac Studio","M4 Max・128GB"],["Mac mini","M4"],["EPYC 7542","128GB・3080 Ti"],["推論卡","T4 ×2・A2000"]];
+const NODES=[["W680","13700K・192GB・72GB GPU"],["9950X3D","主力桌機"],["Mac Studio","M4 Max・128GB"],["Mac mini","M4"],["EPYC 7542","128GB・3080 Ti"],["推論卡","T4 ×2・A2000"],["DGX Spark ×2","GB10・128GB ×2・ConnectX-7 直連"]];
 /* 運算節點圖示：等角立體。x 軸往右下、y 軸往左下、z 往上；頂面最亮，左面次之，右面最暗 */
 const HL='stroke="#fff" stroke-opacity=".3" stroke-width=".6" stroke-linejoin="round"';
 const f2=n=>+n.toFixed(2);
@@ -334,12 +340,21 @@ const a2f=`<rect x="1" y="1" width="60" height="17.4" rx="1" fill="#17693c"/><ci
 const fins=`<path d="${[...Array(14)].map((_,i)=>`M${3+i*4.2} .6V3.4`).join('')}" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>`;
 const card=ico(slab(2,7,['#2fb36b','#17693c','#d0d5e0'],a2f)+slab(1,4,['#7d9bf7','#2a3663','#d0d5e0'],t4f,fins)+slab(0,4,['#7d9bf7','#2a3663','#d0d5e0'],t4f,fins)
  +ibox(76.5,78.6,1.5,6.5,27,['#f1f3f7','#aab3c8','#d0d5e0'],{r:`<rect x="1.6" y="4" width="3.2" height="4.4" rx=".6" fill="#0a1029"/><rect x="1.6" y="10.6" width="3.2" height="4.4" rx=".6" fill="#0a1029"/><rect x="1.6" y="17.2" width="3.2" height="4.4" rx=".6" fill="#0a1029"/>`}));
-const ICONS=[towerA,towerB,studio,mini,towerC,card];
-document.querySelector('#compute .nodes').innerHTML=NODES.map((n,i)=>`<div class="node">${ICONS[i].replace("<svg ",`<svg role="img" aria-label="${n[0]}" `)}<b>${n[0]}</b><small>${n[1]}</small></div>`).join('');
+// DGX Spark：扁扁的石墨色金屬小方盒，正面整片網孔、側面一排連接埠；兩台疊著，側面一條短線直接對接
+const GC=['#666d82','#353a48','#22252f'];
+const spark=(cx,by)=>ibox(cx,by,34,34,11,GC,{
+ l:`<rect x="2" y="1.8" width="30" height="7.4" rx=".8" fill="#12141c"/>${perf(3.4,3,27,5,'#8a91a6',.55,1.7)}`,
+ r:`<rect x="4" y="3.6" width="4.4" height="3.2" rx=".5" fill="#0c0e15"/><rect x="10" y="4.2" width="3.2" height="1.6" rx=".8" fill="#0c0e15"/><rect x="15" y="4.2" width="3.2" height="1.6" rx=".8" fill="#0c0e15"/><rect x="21.6" y="3" width="7" height="5" rx=".6" fill="#0c0e15" stroke="#9aa1b5" stroke-width=".4"/>`,
+ t:`<rect x="3" y="3" width="28" height="28" rx="1.5" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width=".5"/><rect x="5.5" y="25.5" width="9" height="1.6" rx=".8" fill="#38e07b" opacity=".85"/>`});
+const sparkCable=(x,y,col,w=1.8)=>`<path d="M${f2(x+81.65)} ${y+40}C${x+93} ${y+46} ${x+93} ${y+62} ${f2(x+81.65)} ${y+56}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+const sparks=spark(60,74)+spark(60,58);
+const duo=ico(sparks+sparkCable(0,0,'#ff5a36')+`<circle cx="81.65" cy="40" r="1.7" fill="#e4e8ef"/><circle cx="81.65" cy="56" r="1.7" fill="#e4e8ef"/>`);
+const ICONS=[towerA,towerB,studio,mini,towerC,card,duo];
+document.querySelector('#compute .nodes').innerHTML=NODES.map((n,i)=>`<div class="node${i==6?' wide':''}">${ICONS[i].replace("<svg ",`<svg role="img" aria-label="${n[0]}" `)}<div><b>${n[0]}</b><small>${n[1]}</small></div></div>`).join('');
 
 /* 網路示意（刻意抽象：只畫「誰接在骨幹上、線多粗」，不放任何位址、分段、設備型號）。
    中間一條橫的骨幹；上面掛機櫃叢集與 NAS，下面掛運算節點。線的粗細代表速度，小圓點是流動的封包。 */
-{const B='#1f4fd6',A='#ff5a36',M='#1fa35c';
+{const B='#1f4fd6',A='#ff5a36',M='#1fa35c',P='#7a3ce0';
  const sub=(svg,x,y)=>svg.replace('<svg ',`<svg x="${x}" y="${y}" width="120" height="84" `);
  const lk=(d,w=3)=>`<path d="${d}" fill="none" stroke="${B}" stroke-width="${w}" stroke-linecap="round"/>`;
  const pk=(d,c='',col=A,w=5.5)=>`<path class="pk ${c}" d="${d}" stroke="${col}" stroke-width="${w}"/>`;
@@ -348,25 +363,33 @@ document.querySelector('#compute .nodes').innerHTML=NODES.map((n,i)=>`<div class
  const rack=[188,171,154].map(by=>ibox(152,by,64,40,12,TC,{l:srvF})).join('');
  const nasBack=ibox(432,170,34,34,36,['#8891a8','#4a5369','#343c50'],{l:`<rect x="3" y="7" width="28" height="24" fill="#1d2330"/><path d="${[...Array(7)].map((_,i)=>`M${6.5+i*3.5} 7V31`).join('')}" stroke="#56617a" stroke-width=".7"/><circle cx="5" cy="3.6" r="1.2" fill="#38e07b"/>`});
  const nasFront=ibox(392,188,64,40,16,['#8891a8','#4a5369','#343c50'],{l:`<rect x="3" y="2.6" width="48" height="10.8" fill="#1d2330"/><path d="M15 2.6V13.4M27 2.6V13.4M39 2.6V13.4M3 8H51" stroke="#56617a" stroke-width=".7"/><circle cx="57.5" cy="5.6" r="1.5" fill="#38e07b"/><circle cx="57.5" cy="10.6" r="1.5" fill="#5b7cf0"/>`});
- const CX=[78,199,321,442],TOP=[[.6,22.3],[.6,22.3],[0,39],[0,44.5]],NM=['工作站','桌機','Mac Studio','Mac mini'];
- const ICN=[towerA,towerB,mac(60,72,32,17,7,usbc(9.5,9.4)+usbc(14.4,9.4)+`<circle cx="28.4" cy="10" r=".65" fill="#38e07b"/>`),mac(60,66,25,9.5,6.5,usbc(7.6,4.2)+usbc(12,4.2)+`<circle cx="21.2" cy="4.85" r=".55" fill="#38e07b"/>`)];
- const IY=[322,322,312,310];
+ const CX=[52,138,238,334,430],TOP=[[.6,22.3],[.6,22.3],[0,39],[0,44.5],[0,30]],NM=['工作站','桌機','Mac Studio','Mac mini','DGX Spark'];
+ const cap=(x,y)=>`<rect x="${x-3.4}" y="${y-3.4}" width="6.8" height="6.8" rx="1" transform="rotate(45 ${x} ${y})" fill="${P}" stroke="#fff" stroke-width="1.2"/>`;
+ const RL='M96.6 133C72 131 72 152 96.6 150',DX=CX[4]-60,DY=326,DL=`M${f2(DX+81.65)} ${DY+40}C${DX+103} ${DY+44} ${DX+103} ${DY+68} ${f2(DX+81.65)} ${DY+56}`;
+ const ICN=[towerA,towerB,mac(60,72,32,17,7,usbc(9.5,9.4)+usbc(14.4,9.4)+`<circle cx="28.4" cy="10" r=".65" fill="#38e07b"/>`),mac(60,66,25,9.5,6.5,usbc(7.6,4.2)+usbc(12,4.2)+`<circle cx="21.2" cy="4.85" r=".55" fill="#38e07b"/>`),ico(sparks)];
+ const IY=[322,322,312,310,326];
  const cl=i=>`M${f2(CX[i]+TOP[i][0])} 270V${f2(IY[i]+TOP[i][1])}`;
  document.getElementById('netart').innerHTML=
-  `<g fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1.5"><path d="M0 264H14M506 264H520M260 284V300M260 200V222"/></g>`
+  `<g fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1.5"><path d="M0 264H14M506 264H520M260 200V222"/></g>`
   // 上排：機櫃叢集、NAS
   +`<g class="ng"><text x="40" y="70" class="lbl" fill="currentColor" font-size="20">機櫃叢集</text><text x="40" y="89" font-size="14.5" fill="currentColor" opacity=".7">三台伺服器</text>${rack}</g>`
   // 遠端管理口：最後一步才亮。每台伺服器側面一個綠色的口，各拉一小段虛線到同一個標籤；只是標示硬體，不代表另一張網路
-  +`<g class="nx n3">${[165,148,131].map(y=>`<path d="M185 ${y}H222" fill="none" stroke="${M}" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/><rect x="178.6" y="${y-3}" width="5.6" height="6" rx="1" transform="skewY(-30)" style="transform-box:fill-box;transform-origin:center" fill="${M}" stroke="#fff" stroke-width="1"/>`).join('')}<path d="M222 127V169" fill="none" stroke="${M}" stroke-width="2" stroke-linecap="round"/><text x="230" y="154" class="lbl" font-size="16" fill="${M}">遠端管理口</text></g>`
+  +`<g class="nx n5">${[165,148,131].map(y=>`<path d="M185 ${y}H222" fill="none" stroke="${M}" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/><rect x="178.6" y="${y-3}" width="5.6" height="6" rx="1" transform="skewY(-30)" style="transform-box:fill-box;transform-origin:center" fill="${M}" stroke="#fff" stroke-width="1"/>`).join('')}<path d="M222 127V169" fill="none" stroke="${M}" stroke-width="2" stroke-linecap="round"/><text x="230" y="154" class="lbl" font-size="16" fill="${M}">遠端管理口</text></g>`
   +`<g class="ng"><text x="478" y="96" text-anchor="end" class="lbl" fill="currentColor" font-size="20">NAS</text>${nasBack}${nasFront}</g>`
   // 骨幹
   +`<g class="ng"><rect class="nbar" x="20" y="258" width="480" height="12" rx="6" fill="${B}"/>${pk('M28 264H492','',"#fff",3.6)}<text x="272" y="247" text-anchor="middle" class="lbl" fill="currentColor" font-size="20">10G 骨幹</text></g>`
   // 叢集的線
   +`<g class="ng">${lk('M152 192V258')}${pk('M152 192V258')}${end(152,192)}</g>`
+  // 25G 專網（紫色）：一條專線上骨幹，加上兩台伺服器之間的短線。不走骨幹的線都用紫色
+  +`<g class="nx n2"><path d="M124 174V258" fill="none" stroke="${P}" stroke-width="4.6" stroke-linecap="round"/>${pk('M124 174V258','rv')}<circle cx="124" cy="174" r="4.2" fill="${P}" stroke="#fff" stroke-width="1.2"/><text x="113" y="226" text-anchor="end" class="lbl" font-size="18" fill="${P}">25G 專網</text><path d="${RL}" fill="none" stroke="${P}" stroke-width="3.4" stroke-linecap="round"/>${cap(96.6,133)}${cap(96.6,150)}</g>`
+  // 點對點直連：兩台伺服器之間、兩台 DGX Spark 之間，線很短、兩頭是菱形，不碰骨幹
+  +`<g class="nx n3">${pk(RL,'',A,4.6)}<text x="73" y="147" text-anchor="end" class="lbl" font-size="16" fill="${P}">25G 直連</text></g>`
   // NAS 的線：先是一條，第二步變成兩條綁在一起
   +`<g class="ng"><g class="n1x">${lk('M392 192V258')}${end(392,192)}</g><g class="nx n1"><path d="M392 194V258" fill="none" stroke="${B}" stroke-opacity=".22" stroke-width="15" stroke-linecap="round"/>${lk('M388 192V258',3.6)}${lk('M396 192V258',3.6)}${pk('M388 192V258')}${pk('M396 192V258','rv')}<rect x="382.5" y="208" width="19" height="4" rx="2" fill="currentColor"/><rect x="382.5" y="238" width="19" height="4" rx="2" fill="currentColor"/>${end(388,192)}${end(396,192)}<text x="410" y="231" class="lbl" font-size="19" fill="${A}">20G 聚合</text></g></g>`
   // 下排：運算節點
-  +`<g class="ng">${ICN.map((s,i)=>sub(s,CX[i]-60,IY[i])).join('')}${CX.map((x,i)=>lk(cl(i))+`<g class="nx n2">${pk(cl(i),i%2?'rv':'')}</g>`+end(f2(x+TOP[i][0]),f2(IY[i]+TOP[i][1]))+`<text x="${x}" y="425" text-anchor="middle" font-size="15" fill="currentColor" opacity=".75">${NM[i]}</text>`).join('')}<text x="260" y="453" text-anchor="middle" class="lbl" fill="currentColor" font-size="20">運算節點</text></g>`;}
+  +`<g class="ng">${ICN.map((s,i)=>sub(s,CX[i]-60,IY[i])).join('')}${CX.map((x,i)=>lk(cl(i))+`<g class="nx n4">${pk(cl(i),i%2?'rv':'')}</g>`+end(f2(x+TOP[i][0]),f2(IY[i]+TOP[i][1]))+`<text x="${x}" y="425" text-anchor="middle" font-size="15" fill="currentColor" opacity=".75">${NM[i]}</text>`).join('')}<text x="260" y="453" text-anchor="middle" class="lbl" fill="currentColor" font-size="20">運算節點</text></g>`
+  // DGX Spark 那一對的直連線要畫在圖示上面，所以放最後
+  +`<g class="nx n3"><path d="${DL}" fill="none" stroke="${P}" stroke-width="3.4" stroke-linecap="round"/>${pk(DL,'rv',A,4.6)}${cap(f2(DX+81.65),DY+40)}${cap(f2(DX+81.65),DY+56)}<text x="${DX+102}" y="${DY+56}" class="lbl" font-size="16" fill="${P}">直連</text></g>`;}
 
 /* 機櫃正面：每台佔 256×92（2U），x 從 82 到 338。R740xd／R540 照 14 代 PowerEdge 的正面配置畫：
    左耳是狀態燈、健康／ID 鈕（R740xd 多一個 Quick Sync），右耳是電源鍵、USB×2、iDRAC Direct、VGA。
@@ -562,7 +585,7 @@ function update(){
   if(c.id=='explode')exStep=s;
   if(c.id=='rack'){rackStep=s;rdot.style.top=s<0?'-20px':(['14%','32%','50%','23%','78%'][s]);$('links').style.opacity=s>=2?1:0;$('bak').style.opacity=s>=3?1:0;$('pend').style.opacity=s>=4?1:.16}
   if(c.id=='nas'){$('nasA').style.opacity=s>=0?1:.15;$('nasB').style.opacity=s>=1?1:.15;$('sync').style.opacity=s>=2?1:0;$('nasC').style.opacity=s>=3?1:.15;$('warm').style.opacity=s>=3?1:0;$('snap').style.opacity=s>=4?1:0}
-  if(c.id=='net')for(let k=0;k<4;k++)$('netart').classList.toggle('s'+k,s>=k);
+  if(c.id=='net')for(let k=0;k<c.n;k++)$('netart').classList.toggle('s'+k,s>=k);
   if(c.id=='compute')nodes.forEach((e,i)=>{e.classList.toggle('on',i<=s);e.classList.toggle('cur',i===s)});
  }
 }
