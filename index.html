@@ -54,23 +54,14 @@ header p{font-size:clamp(16px,2vw,20px);max-width:32em;margin:0 auto 28px;opacit
 .node::before{content:"";position:absolute;left:-4px;top:-4px;width:9px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 0v10M0 5h10' stroke='%23ffffff' stroke-opacity='.28'/%3E%3C/svg%3E") center no-repeat}
 .node::after{content:"";position:absolute;right:12px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--ok);opacity:0;transition:opacity .3s}
 .node.cur::after{opacity:1}
-.node svg{width:100%;height:70px;display:block;margin-bottom:8px}
+.node svg{width:100%;height:100px;display:block;margin-bottom:8px}
 .node b{font:800 16px Archivo,"Noto Sans TC",sans-serif;display:block}
 .node small{color:rgba(255,255,255,.6);font-size:13px}
-.iso-wrap{height:min(78vh,640px);display:grid;place-items:center;perspective:1600px}
-.iso{position:relative;width:min(50%,200px);aspect-ratio:3/4;transform-style:preserve-3d}
-.ly{position:absolute;inset:0;border-radius:10px}
-.ly.base{background:#16284a;border:2px solid #2b4377;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:20px 20px}
-.ly.disk{display:flex;gap:4%;align-items:end;padding:0 5% 3%}
-.ly.disk i{flex:1;height:22%;background:#9aa3b5;border-radius:3px;box-shadow:inset 0 -6px #ff5a36}
-.ly.cpu i{position:absolute;top:30%;width:26%;aspect-ratio:1;background:repeating-linear-gradient(90deg,#d5d9e0 0 4px,#8a93a8 4px 7px);border-radius:4px}
-.ly.cpu i:nth-child(1){left:12%}.ly.cpu i:nth-child(2){right:12%}
-.ly.cpu u{position:absolute;top:26%;height:34%;width:9%;background:repeating-linear-gradient(90deg,#38e07b 0 3px,transparent 3px 7px)}
-.ly.cpu u:nth-of-type(1){left:0}.ly.cpu u:nth-of-type(2){left:45.5%}.ly.cpu u:nth-of-type(3){right:0}
-.ly.gpu{display:flex;gap:5%;padding:6% 8% 0;align-items:start}
-.ly.gpu i{flex:1;height:24%;background:#1f4fd6;border-radius:4px;box-shadow:inset 0 -8px #0d2a80}
-.ly.gpu i:last-child{background:#2fb36b;box-shadow:inset 0 -8px #17693c}
-.ly.lid{background:#dfe3ea9e;border:2px solid #fff;display:grid;place-items:center;font:800 18px Archivo,sans-serif;color:#1f4fd6;letter-spacing:.02em}
+.iso-wrap{height:min(78vh,640px);perspective:1600px}
+.iso{position:absolute;left:50%;top:50%;width:300px;height:460px;margin:-230px 0 0 -150px;transform-style:preserve-3d}
+.ly{position:absolute;inset:0;transform-style:preserve-3d}
+.ly>div{position:absolute}
+.ly svg{display:block;width:100%;height:100%;overflow:visible}
 section{padding:80px 0;border-top:1px solid var(--line)}
 section h2{font:900 clamp(28px,4vw,40px)/1.1 "Noto Sans TC",sans-serif;margin:0 0 8px}
 .lead{color:var(--mute);margin:0 0 32px;max-width:40em}
@@ -112,8 +103,8 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 @media(max-width:800px){
  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:8px;padding-top:68px}
  .feat span{font-size:15px}.feat.old{display:none}.ch h2{margin-bottom:12px}
- .art,.iso-wrap{height:min(46vh,400px)}.iso{width:min(36%,140px)}
- .nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.node{padding:10px}.node svg{height:44px}
+ .art,.iso-wrap{height:min(46vh,400px)}
+ .nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.node{padding:10px}.node svg{height:52px;margin-bottom:4px}
 }
 @media(prefers-reduced-motion:reduce){.flow,.hint i{animation:none}.feat,.node,.ruler b{transition:none}}
 </style>
@@ -135,7 +126,8 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
    <h2>三台伺服器，<br>一個叢集。</h2>
    <div class="feats"></div><div class="dots"></div>
   </div>
-  <svg class="art" viewBox="0 0 480 600" aria-label="機櫃裡由上到下是 R740、R540、T140，三台用線連成叢集，R740 每晚備份到 R540">
+  <svg class="art" viewBox="0 0 480 600" role="img" aria-label="機櫃裡由上到下是 R740、裝著面板的 R540，以及躺在層板上的直立塔 T140，三台用線連成叢集，R740 每晚備份到 R540">
+   <defs><pattern id="pm" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#070c1f"/><circle cx="3" cy="3" r=".75" fill="#070c1f"/></pattern><pattern id="phx" width="9" height="5.2" patternUnits="userSpaceOnUse"><path d="M0 2.6L1.5 0H4.5L6 2.6L4.5 5.2H1.5ZM6 2.6H9" fill="none" stroke="#4a5b93" stroke-width=".7"/></pattern></defs>
    <path d="M0 132H480M0 262H480M0 392H480" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 5"/>
    <rect x="60" y="20" width="300" height="560" rx="12" fill="#060b1f" stroke="#24325e" stroke-width="2"/>
    <path d="M78 40v520M342 40v520" stroke="#1a2650" stroke-width="3" stroke-dasharray="2 10"/>
@@ -154,21 +146,17 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
  </div>
 </div>
 
-<div class="ch" id="explode" data-steps="5">
+<div class="ch" id="explode" data-steps="6">
  <div class="stage">
   <div>
    <p class="kicker">拆開來看・R740</p>
-   <h2>主力機的<br>五層內臟。</h2>
+   <h2>主力機的<br>六層內臟。</h2>
    <div class="feats"></div><div class="dots"></div>
   </div>
-  <div class="iso-wrap" aria-label="R740 的爆炸圖：由下而上是主機板、硬碟、處理器與記憶體、顯示卡、上蓋，捲動時一層層分開並旋轉">
+  <div class="iso-wrap" role="img" aria-label="R740 的爆炸圖：由下而上是機殼與主機板、前置硬碟、風扇與電源、處理器與記憶體、推論卡、上蓋，捲動時一層層分開並旋轉">
    <svg class="dial" viewBox="0 0 800 800" aria-hidden="true"><line x1="0" y1="400" x2="800" y2="400"/><line x1="400" y1="0" x2="400" y2="800"/><circle cx="400" cy="400" r="250"/><circle cx="400" cy="400" r="160"/><g class="spin"><circle cx="400" cy="400" r="330" stroke-dasharray="2 10"/><circle cx="400" cy="400" r="370" stroke-dasharray="40 1122" stroke-dashoffset="20"/></g></svg>
    <div class="iso">
-    <div class="ly base"></div>
-    <div class="ly disk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="ly cpu"><u></u><i></i><u></u><i></i><u></u></div>
-    <div class="ly gpu"><i></i><i></i><i></i></div>
-    <div class="ly lid">PowerEdge R740</div>
+    <div class="ly"></div><div class="ly"></div><div class="ly"></div><div class="ly"></div><div class="ly"></div><div class="ly"></div>
    </div>
   </div>
  </div>
@@ -182,25 +170,18 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
    <h2>兩台 NAS，<br>互相當對方的保險。</h2>
    <div class="feats"></div><div class="dots"></div>
   </div>
-  <svg class="art" viewBox="0 0 520 520" aria-label="左邊 RS1226RP+，右邊 DS1821+，兩條方向相反的線代表雙向備份">
-   <g fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1.5"><path d="M0 250H20"/><path d="M120 330V420Q120 436 136 436H384Q400 436 400 420V350"/><path d="M500 255H520"/><path d="M220 290H250Q262 290 262 278V245Q262 233 274 233H300"/></g>
-   <g id="nasA"><rect x="20" y="170" width="200" height="160" rx="14" fill="#1b2232"/>
-    <text x="36" y="197" class="lbl" fill="#fff">RS1226RP+</text>
-    <text x="36" y="215" font-size="12" fill="#fff" opacity=".65">資料庫・總站</text>
-    <g fill="#3a4357"><rect x="36" y="224" width="38" height="44" rx="4"/><rect x="82" y="224" width="38" height="44" rx="4"/><rect x="128" y="224" width="38" height="44" rx="4"/><rect x="174" y="224" width="30" height="44" rx="4"/><rect x="36" y="274" width="38" height="44" rx="4"/><rect x="82" y="274" width="38" height="44" rx="4"/><rect x="128" y="274" width="38" height="44" rx="4"/><rect x="174" y="274" width="30" height="44" rx="4"/></g>
-    <circle cx="212" cy="322" r="4" fill="#38e07b"/></g>
-   <g id="nasB"><rect x="300" y="160" width="200" height="190" rx="14" fill="#2b3346"/>
-    <text x="316" y="187" class="lbl" fill="#fff">DS1821+</text>
-    <text x="316" y="205" font-size="12" fill="#fff" opacity=".65">照片庫</text>
-    <g fill="#454f66"><rect x="316" y="214" width="40" height="56" rx="4"/><rect x="362" y="214" width="40" height="56" rx="4"/><rect x="408" y="214" width="40" height="56" rx="4"/><rect x="454" y="214" width="32" height="56" rx="4"/><rect x="316" y="278" width="40" height="56" rx="4"/><rect x="362" y="278" width="40" height="56" rx="4"/><rect x="408" y="278" width="40" height="56" rx="4"/><rect x="454" y="278" width="32" height="56" rx="4"/></g>
-    <circle cx="480" cy="340" r="5" fill="#38e07b"/></g>
+  <svg class="art" viewBox="0 0 520 520" role="img" aria-label="上面是機架式的 RS1226RP+，下面是桌上型的 DS1821+，兩條方向相反的線代表雙向備份">
+   <defs><pattern id="nm" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#0d1119"/><circle cx="3" cy="3" r=".8" fill="#0d1119"/></pattern></defs>
+   <g fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1.5"><path d="M0 110H40M480 110H520M260 150V330M40 172H480"/></g>
+   <g id="nasA"></g>
+   <g id="nasB"></g>
    <g id="sync" opacity="0" fill="none" stroke-width="5">
-    <path class="flow" d="M120 162 C170 50 350 50 400 152" stroke="#1f4fd6"/>
-    <path class="flow" d="M400 358 C350 470 170 470 120 338" stroke="#ff5a36"/>
-    <text x="260" y="60" class="lbl" fill="#1f4fd6" stroke="none" text-anchor="middle">→ 備份過去</text>
-    <text x="260" y="480" class="lbl" fill="#ff5a36" stroke="none" text-anchor="middle">備份回來 ←</text>
+    <path class="flow" d="M96 160 C66 250 66 352 127 390" stroke="#1f4fd6"/>
+    <path class="flow" d="M393 390 C454 352 454 250 424 160" stroke="#ff5a36"/>
+    <text x="112" y="214" class="lbl" fill="#1f4fd6" stroke="none">↓ 備份過去</text>
+    <text x="408" y="214" class="lbl" fill="#ff5a36" stroke="none" text-anchor="end">備份回來 ↑</text>
    </g>
-   <g id="snap" opacity="0"><rect x="185" y="236" width="150" height="48" rx="24" fill="#38e07b"/><text x="260" y="266" text-anchor="middle" class="lbl" fill="#06210f">快照＋版本</text></g>
+   <g id="snap" opacity="0"><rect x="185" y="228" width="150" height="48" rx="24" fill="#38e07b"/><text x="260" y="258" text-anchor="middle" class="lbl" fill="#06210f">快照＋版本</text></g>
   </svg>
  </div>
 </div>
@@ -253,8 +234,9 @@ const FEATS={
   ["每晚自動備份","主力機的虛擬機每晚備份到備份機，留存分四層：每天 20 份、每週留 3 個月、每月留 1 年、每年留 3 份。"]],
  explode:[
   ["上蓋掀開","2U 機架式伺服器，雙電源、遠端管理卡，整台可以不碰實體就重開。"],
-  ["第四層・推論卡","兩張 Tesla T4、一張 RTX A2000，各自直通給不同的虛擬機。"],
-  ["第三層・處理器與記憶體","雙路 Xeon，256GB ECC 記憶體，撐起整個叢集的大部分虛擬機。"],
+  ["第五層・推論卡","兩張 Tesla T4、一張 RTX A2000，橫躺插在機身後段的轉接卡上，各自直通給不同的虛擬機。"],
+  ["第四層・處理器與記憶體","雙路 Xeon 各頂一座散熱鰭片，兩側排滿 24 條記憶體插槽。256GB ECC 記憶體，撐起整個叢集的大部分虛擬機。"],
+  ["第三層・風扇與電源","機身中段一整排六顆熱插拔風扇，把冷風從硬碟往後吹過導風罩；雙電源並排在後方角落。"],
   ["第二層・硬碟","前置熱插拔硬碟槽，壞一顆拔掉換新，服務不停。"],
   ["第一層・主機板","所有東西最後都回到這塊板子上。拆完了，該裝回去了。"]],
  nas:[
@@ -271,16 +253,88 @@ const FEATS={
   ["R740 裡的推論卡","兩張 T4、一張 A2000，跑語音辨識、語音合成和向量檢索這類小而多的活。"]]
 };
 const NODES=[["W680","13700K・192GB・72GB GPU"],["9950X3D","主力桌機"],["Mac Studio","M4 Max・128GB"],["Mac mini","M4"],["EPYC 7542","128GB・3080 Ti"],["推論卡","T4 ×2・A2000"]];
-const tower='<svg viewBox="0 0 120 70"><rect x="38" y="4" width="44" height="62" rx="6" fill="#3a4766"/><circle cx="60" cy="24" r="10" fill="none" stroke="#ff5a36" stroke-width="3"/><circle cx="60" cy="48" r="10" fill="none" stroke="#ff5a36" stroke-width="3"/></svg>';
-const studio='<svg viewBox="0 0 120 70"><rect x="30" y="14" width="60" height="44" rx="10" fill="#c9cdd5"/><circle cx="60" cy="50" r="2.5" fill="#38e07b"/></svg>';
-const mini='<svg viewBox="0 0 120 70"><rect x="24" y="30" width="72" height="22" rx="10" fill="#c9cdd5"/><circle cx="60" cy="44" r="2.5" fill="#38e07b"/></svg>';
-const card='<svg viewBox="0 0 120 70"><rect x="10" y="20" width="100" height="30" rx="4" fill="#3a4766"/><rect x="18" y="27" width="60" height="16" rx="3" fill="#1f4fd6"/><path d="M84 26h18M84 34h18M84 42h18" stroke="#8a93a8" stroke-width="3"/></svg>';
-const ICONS=[tower,tower,studio,mini,tower,card];
-document.querySelector('#compute .nodes').innerHTML=NODES.map((n,i)=>`<div class="node">${ICONS[i]}<b>${n[0]}</b><small>${n[1]}</small></div>`).join('');
+/* 運算節點圖示：等角立體。x 軸往右下、y 軸往左下、z 往上；頂面最亮，左面次之，右面最暗 */
+const HL='stroke="#fff" stroke-opacity=".3" stroke-width=".6" stroke-linejoin="round"';
+const f2=n=>+n.toFixed(2);
+function ibox(cx,by,w,d,h,c,a={}){
+ return `<g transform="matrix(.866 .5 0 1 ${f2(cx-.866*w)} ${f2(by-h-.5*w)})"><rect width="${w}" height="${h}" fill="${c[1]}" ${HL}/>${a.l||''}</g><g transform="matrix(.866 -.5 0 1 ${f2(cx)} ${f2(by-h)})"><rect width="${d}" height="${h}" fill="${c[2]}" ${HL}/>${a.r||''}</g><g transform="matrix(.866 .5 -.866 .5 ${f2(cx-.866*(w-d))} ${f2(by-h-.5*(w+d))})"><rect width="${w}" height="${d}" fill="${c[0]}" ${HL}/>${a.t||''}</g>`;
+}
+const perf=(x,y,w,h,col='#060a1e',o=.8,s=2)=>{let d='';for(let j=0;j*s<=h;j++)d+=`M${f2(x+(j%2)*s/2)} ${f2(y+j*s)}H${x+w}`;return `<path d="${d}" stroke="${col}" stroke-width="${s*.5}" stroke-dasharray="${s*.5} ${s*.5}" opacity="${o}" fill="none"/>`};
+const ifan=(u,v,r)=>`<circle cx="${u}" cy="${v}" r="${r}" fill="#0a1029" stroke="#ff5a36" stroke-width="1.3"/><path d="M${u-r*.7} ${v}H${u+r*.7}M${u} ${v-r*.7}V${v+r*.7}" stroke="#ff5a36" stroke-width=".5" opacity=".55"/><circle cx="${u}" cy="${v}" r="${f2(r*.3)}" fill="#ff5a36"/>`;
+const TC=['#6f80b8','#3b4a7a','#28335e'];
+const ico=b=>`<svg viewBox="0 0 120 84">${b}</svg>`;
+// W680 工作站：網孔前面板、兩顆大風扇、實心側板
+const towerA=ico(ibox(68,80,36,19,44,TC,{
+ r:`<rect x="2" y="2" width="15" height="40" rx="1" fill="#141c40"/><circle cx="4.6" cy="4.8" r="1.1" fill="#38e07b"/><rect x="7.4" y="4.1" width="3" height="1.4" rx=".4" fill="#c3cadb"/><rect x="11.6" y="4.1" width="3" height="1.4" rx=".4" fill="#c3cadb"/><rect x="3.2" y="8" width="12.6" height="3" rx=".5" fill="#28335e" stroke="#8fa0d6" stroke-width=".35"/>${perf(3.2,13.5,12.6,26,'#8fa0d6',.45)}${ifan(9.5,20.5,5.6)}${ifan(9.5,34,5.6)}`,
+ l:`<rect x="2.2" y="2.2" width="31.6" height="39.6" rx="1" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".5"/>${perf(6,7,15,13,'#0a1029',.9)}${perf(15,26,15,9,'#0a1029',.9)}<rect x="2.2" y="38.6" width="31.6" height="1.3" fill="#1f4fd6"/><circle cx="3.6" cy="6" r=".9" fill="#c3cadb"/><circle cx="3.6" cy="36" r=".9" fill="#c3cadb"/>`,
+ t:`${perf(4,4.5,19,10,'#1a2350',.9)}<rect x="27" y="6" width="5" height="7" rx="1" fill="#55659c"/>`}));
+// 9950X3D 主力桌機：玻璃側板看得到水冷頭、記憶體、顯示卡，前面三顆風扇
+const towerB=ico(ibox(68,80,36,19,44,TC,{
+ r:`<rect x="2" y="2" width="15" height="40" rx="1" fill="#0d1434"/>${ifan(9.5,9.5,5.2)}${ifan(9.5,22,5.2)}${ifan(9.5,34.5,5.2)}`,
+ l:`<rect x="2.5" y="2.5" width="31" height="35.5" rx="1" fill="#0a1029" stroke="#a9b8ee" stroke-width=".5"/><rect x="4" y="4" width="19" height="24" fill="#16224e"/>${ifan(8,10,3.3)}<circle cx="17.5" cy="11" r="3.4" fill="#0a1029" stroke="#ff5a36" stroke-width="1.1"/><path d="M17.5 7.6V4M19.6 8.3L21 4" stroke="#55659c" stroke-width="1" fill="none"/><path d="M24.6 5V16M26.6 5V16M28.6 5V16M30.6 5V16" stroke="#38e07b" stroke-width="1"/><rect x="4.5" y="20" width="25.5" height="6.4" rx=".8" fill="#1f4fd6"/><path d="M6 21.6H28.5" stroke="#8fa9ff" stroke-width=".6"/><circle cx="10.5" cy="23.6" r="1.7" fill="#0d2a80"/><circle cx="17" cy="23.6" r="1.7" fill="#0d2a80"/><circle cx="23.5" cy="23.6" r="1.7" fill="#0d2a80"/><rect x="2.5" y="30.5" width="31" height="7.5" fill="#1b2551"/><path d="M5 34.2H18" stroke="#fff" stroke-opacity=".25" stroke-width=".6"/><rect x="2.5" y="40" width="31" height="1.2" fill="#ff5a36" opacity=".8"/>`,
+ t:`${perf(4,4.5,26,10,'#1a2350',.9)}`}));
+// EPYC 7542 工作站：比較高的伺服器塔，上方抽取槽、下方網孔
+const towerC=ico(ibox(69,82,40,22,48,TC,{
+ r:`<rect x="2" y="2" width="18" height="44" rx="1" fill="#141c40"/>${[0,1,2].map(i=>`<rect x="3.4" y="${3.6+i*5.2}" width="15.2" height="4" rx=".5" fill="#28335e" stroke="#8fa0d6" stroke-width=".35"/><circle cx="16.6" cy="${5.6+i*5.2}" r=".7" fill="#38e07b"/><path d="M5 ${5.6+i*5.2}H13" stroke="#8fa0d6" stroke-width=".5" opacity=".6"/>`).join('')}${perf(3.4,20.5,15.2,24,'#8fa0d6',.45)}${ifan(11,26.8,5)}${ifan(11,39,5)}`,
+ l:`<rect x="2.2" y="2.2" width="35.6" height="43.6" rx="1" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".5"/>${perf(8,8,22,18,'#0a1029',.9)}<rect x="31" y="31" width="4" height="9" rx="1" fill="#28335e" stroke="#8fa0d6" stroke-width=".35"/><rect x="5" y="39.5" width="9" height="3.2" rx=".5" fill="#c3cadb"/><path d="M6.2 41.1H12.8" stroke="#3b4a7a" stroke-width=".6"/>`,
+ t:`<rect x="5" y="5" width="12" height="3" rx="1.2" fill="#3b4a7a"/><rect x="5" y="14" width="12" height="3" rx="1.2" fill="#3b4a7a"/>${perf(22,5,13,12,'#1a2350',.9)}`}));
+// Mac：鋁殼圓角方塊，前面兩個 USB-C，底部一圈進氣孔
+let gid=0;
+function mac(cx,by,w,h,r,ports){
+ const id='mg'+(gid++),e=.866*(w-.586*r),Lx=f2(cx-e),my=f2(by-h-.5*w),T=y=>`matrix(.866 .5 -.866 .5 ${cx} ${f2(by-h-w+y)})`;
+ const top=(y,at)=>`<rect transform="${T(y)}" width="${w}" height="${w}" rx="${r}" ${at}/>`;
+ return ico(`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${Lx}" x2="${f2(cx+e)}"><stop offset="0" stop-color="#939cb4"/><stop offset=".42" stop-color="#b9c0d1"/><stop offset=".5" stop-color="#d5dae4"/><stop offset=".58" stop-color="#7f88a2"/><stop offset="1" stop-color="#69728c"/></linearGradient><clipPath id="${id}c"><rect x="${Lx}" y="${my}" width="${f2(2*e)}" height="${h}"/>${top(h,'')}</clipPath></defs>`
+ +top(h+2.2,'fill="#04071a"')
+ +`<rect x="${Lx}" y="${my}" width="${f2(2*e)}" height="${f2(h+w/2+1)}" fill="url(#${id})" clip-path="url(#${id}c)"/>`
+ +`<g transform="matrix(.866 .5 0 1 ${f2(cx-.866*w)} ${f2(by-h-.5*w)})">${ports}<path d="M${r*.8} ${h-1.3}H${w-1.5}" stroke="#343c56" stroke-width=".9" stroke-dasharray=".6 .8"/></g><g transform="matrix(.866 -.5 0 1 ${cx} ${by-h})"><path d="M1.5 ${h-1.3}H${w-r*.8}" stroke="#2a3149" stroke-width=".9" stroke-dasharray=".6 .8"/></g>`
+ +top(0,'fill="#e4e8ef" stroke="#fff" stroke-width=".5"'));
+}
+const usbc=(u,v)=>`<rect x="${u}" y="${v}" width="3.3" height="1.3" rx=".65" fill="#262d45"/>`;
+const studio=mac(60,72,32,17,7,usbc(9.5,9.4)+usbc(14.4,9.4)+`<rect x="19.6" y="9.6" width="6.4" height=".95" rx=".3" fill="#262d45"/><circle cx="28.4" cy="10" r=".65" fill="#38e07b"/>`);
+const mini=mac(60,66,25,9.5,6.5,usbc(7.6,4.2)+usbc(12,4.2)+`<circle cx="17.4" cy="4.85" r=".8" fill="#262d45"/><circle cx="21.2" cy="4.85" r=".55" fill="#38e07b"/>`);
+// 推論卡：半高被動散熱卡，前面看得到鰭片、金手指與擋板，後面還排著兩張
+const slab=(j,d,c,l,t='')=>ibox(f2(76+7.8*j),f2(76-4.5*j),62,d,22,c,{l,t});
+const pcb=`<rect x="0" y="18.4" width="62" height="3.6" fill="#17804a"/><rect x="20" y="22" width="4.2" height="2.5" fill="#d9a441"/><rect x="26" y="22" width="22" height="2.5" fill="#d9a441"/><path d="M27.5 22V24.5M30.5 22V24.5M33.5 22V24.5M36.5 22V24.5M39.5 22V24.5M42.5 22V24.5M45.5 22V24.5" stroke="#8a6420" stroke-width=".5"/>`;
+const t4f=`<rect x="1" y="1" width="60" height="17.4" rx="1" fill="#1f4fd6"/><rect x="2.2" y="2.4" width="11" height="14.6" fill="#0a1029"/><path d="M3.6 2.4V17M5.6 2.4V17M7.6 2.4V17M9.6 2.4V17M11.6 2.4V17" stroke="#d0d5e0" stroke-width=".9"/><rect x="15.5" y="3.4" width="41" height="12.6" rx="1" fill="#173fb3" stroke="#8fa9ff" stroke-width=".5"/><text x="36" y="12.9" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="8.5" fill="#fff">T4</text>${pcb}`;
+const a2f=`<rect x="1" y="1" width="60" height="17.4" rx="1" fill="#17693c"/><circle cx="16" cy="9.7" r="7.4" fill="#0a1029" stroke="#2fb36b"/>${pcb}`;
+const fins=`<path d="${[...Array(14)].map((_,i)=>`M${3+i*4.2} .6V3.4`).join('')}" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>`;
+const card=ico(slab(2,7,['#2fb36b','#17693c','#d0d5e0'],a2f)+slab(1,4,['#7d9bf7','#2a3663','#d0d5e0'],t4f,fins)+slab(0,4,['#7d9bf7','#2a3663','#d0d5e0'],t4f,fins)
+ +ibox(76.5,78.6,1.5,6.5,27,['#f1f3f7','#aab3c8','#d0d5e0'],{r:`<rect x="1.6" y="4" width="3.2" height="4.4" rx=".6" fill="#0a1029"/><rect x="1.6" y="10.6" width="3.2" height="4.4" rx=".6" fill="#0a1029"/><rect x="1.6" y="17.2" width="3.2" height="4.4" rx=".6" fill="#0a1029"/>`}));
+const ICONS=[towerA,towerB,studio,mini,towerC,card];
+document.querySelector('#compute .nodes').innerHTML=NODES.map((n,i)=>`<div class="node">${ICONS[i].replace("<svg ",`<svg role="img" aria-label="${n[0]}" `)}<b>${n[0]}</b><small>${n[1]}</small></div>`).join('');
 
-const SRV=[["PowerEdge R740","#e9ecf2",86],["PowerEdge R540","#e9ecf2",216],["PowerEdge T140","#9aa3b5",346]];
-document.getElementById('srv').innerHTML=SRV.map((s,i)=>`<g class="s" data-y="${s[2]}"><rect x="82" y="0" width="256" height="92" rx="6" fill="${s[1]}"/><rect x="82" y="0" width="256" height="10" rx="3" fill="#1f4fd6"/><g fill="#c3c8d2">${[0,1,2,3,4,5,6,7].map(k=>`<rect x="${100+k*22}" y="30" width="14" height="44" rx="2"/>`).join('')}</g><text x="96" y="25" class="lbl" fill="#15171c" font-size="13">${s[0]}</text><circle cx="316" cy="40" r="5" fill="#38e07b"/><circle cx="316" cy="58" r="5" fill="${i==1?'#ff5a36':'#38e07b'}"/></g>`).join('');
+/* 機櫃正面：每台佔 256×92（2U），x 從 82 到 338 */
+const ear=(x,y0=0)=>`<rect x="${x}" y="${y0}" width="12" height="${92-y0}" rx="2" fill="#2b3761" stroke="#5565a0" stroke-width=".8"/><circle cx="${x+6}" cy="${y0+12}" r="2.2" fill="#060b1f"/><circle cx="${x+6}" cy="80" r="2.2" fill="#060b1f"/>`;
+const caddy=(x,y,w,h,on=1)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="1.5" fill="#2e3b68" stroke="#5e6fab" stroke-width=".7"/><rect x="2.5" y="2.5" width="${w-29}" height="${h-5}" fill="#1c2548"/><rect x="2.5" y="2.5" width="${w-29}" height="${h-5}" fill="url(#pm)"/><circle cx="${w-22}" cy="${h/2-3.5}" r="1.4" fill="${on?'#38e07b':'#465283'}"/><circle cx="${w-22}" cy="${h/2+3.5}" r="1.4" fill="#465283"/><rect x="${w-17}" y="3" width="14" height="${h-6}" rx="1.5" fill="#b4bcd0"/><rect x="${w-14}" y="${h/2-1.6}" width="8" height="3.2" rx="1" fill="#3b4670"/></g>`;
+const body=n=>`<rect x="94" y="0" width="232" height="92" rx="2" fill="#1d2748" stroke="#4a5a92"/><rect x="94" y="0" width="232" height="18" rx="2" fill="#27335c"/><rect x="100" y="5.5" width="3" height="8" fill="#1f4fd6"/><text x="108" y="14" class="lbl" fill="#fff" font-size="12.5">${n}</text>`;
+const SRV=[
+ // R740：上方通風條與資訊吊牌，下面兩排各四個 3.5 吋熱插拔抽取盒；右耳是電源鍵與連接埠
+ ["PowerEdge R740",86,n=>ear(82)+ear(326)+body(n)+`<rect x="97" y="21" width="226" height="14" rx="1" fill="#141c3c"/><rect x="97" y="21" width="226" height="14" fill="url(#pm)"/><rect x="103" y="24.5" width="24" height="7" rx="1" fill="#d0d5e0"/><path d="M106 27H120M106 29.4H116" stroke="#5e6fab" stroke-width=".8"/><rect x="232" y="24.5" width="74" height="7" rx="1" fill="#0b1230" stroke="#5e6fab" stroke-width=".6"/><rect x="296" y="26.5" width="6" height="3" rx=".8" fill="#465283"/>`
+  +[0,1].map(r=>[0,1,2,3].map(c=>caddy(97+c*57,38+r*25.5,55,23.5)).join('')).join('')
+  +`<path d="M85 34V58" stroke="#1f4fd6" stroke-width="2.4" stroke-linecap="round"/><circle cx="332" cy="34" r="3.6" fill="#0b1230" stroke="#38e07b" stroke-width="1.4"/><rect x="329" y="46" width="6" height="3.4" rx=".8" fill="#0b1230"/><rect x="329" y="53" width="6" height="3.4" rx=".8" fill="#0b1230"/><rect x="328.6" y="60.5" width="6.8" height="5" rx="1" fill="#1f4fd6"/>`],
+ // R540：裝著前面板（蜂巢網孔、鎖、狀態小螢幕）
+ ["PowerEdge R540",216,n=>ear(82)+ear(326)+body(n)+`<rect x="97" y="21" width="226" height="68" rx="3" fill="#10183a" stroke="#5565a0" stroke-width=".8"/><rect x="99" y="23" width="222" height="64" rx="2" fill="url(#phx)"/><rect x="104" y="40" width="42" height="30" rx="3" fill="#10183a"/><circle cx="119" cy="55" r="9.5" fill="#0b1230" stroke="#1f4fd6" stroke-width="2"/><circle cx="119" cy="55" r="4.4" fill="none" stroke="#5b7cf0" stroke-width="1.2"/><circle cx="138" cy="55" r="3" fill="#b4bcd0"/><path d="M138 53.4V56.6" stroke="#10183a" stroke-width="1.1"/><rect x="254" y="43" width="62" height="24" rx="3" fill="#10183a" stroke="#5565a0" stroke-width=".8"/><rect x="259" y="47" width="38" height="16" rx="1.5" fill="#0d2a80" stroke="#5b7cf0" stroke-width=".7"/><path d="M263 52.5H288M263 57.5H279" stroke="#b9c8ff" stroke-width="1.3"/><path d="M303 51l5 4-5 4z" fill="#b4bcd0"/>`
+  +`<path d="M85 34V58" stroke="#1f4fd6" stroke-width="2.4" stroke-linecap="round"/><circle cx="332" cy="34" r="3.6" fill="#0b1230" stroke="#38e07b" stroke-width="1.4"/><circle cx="332" cy="48" r="2.6" fill="#ff5a36"/>`],
+ // T140：其實是直立塔，橫躺在一片 2U 層板上
+ ["PowerEdge T140",346,n=>`<rect x="94" y="0" width="232" height="88" fill="#080d24" stroke="#24325e" stroke-dasharray="2 4"/>`+ear(82,54)+ear(326,54)+`<rect x="82" y="85" width="256" height="7" rx="1.5" fill="#2b3761" stroke="#5565a0" stroke-width=".8"/><path d="M100 88.5H320" stroke="#060b1f" stroke-width="1.2" stroke-dasharray="10 6"/><rect x="100" y="5.5" width="3" height="8" fill="#1f4fd6"/><text x="108" y="14" class="lbl" fill="#fff" font-size="12.5">${n}</text><text x="320" y="14" text-anchor="end" font-size="10" fill="#fff" opacity=".5">直立塔・橫放</text>`
+  +`<rect x="132" y="22" width="176" height="63" rx="5" fill="#1d2748" stroke="#5e6fab"/><rect x="127" y="27" width="5" height="12" rx="1.5" fill="#465283"/><rect x="127" y="68" width="5" height="12" rx="1.5" fill="#465283"/><rect x="137" y="27" width="118" height="53" rx="3" fill="#10183a"/><rect x="139" y="29" width="114" height="49" rx="2" fill="url(#phx)"/><circle cx="196" cy="53.5" r="8" fill="#10183a" stroke="#5b7cf0" stroke-width="1.4"/><rect x="261" y="28" width="7" height="51" rx="1.5" fill="#0b1230" stroke="#5e6fab" stroke-width=".6"/><rect x="263.4" y="70" width="2.2" height="5" rx=".8" fill="#465283"/><rect x="274" y="28" width="29" height="51" rx="2" fill="#27335c"/><circle cx="288.5" cy="38" r="4" fill="#0b1230" stroke="#38e07b" stroke-width="1.4"/><rect x="284" y="48" width="9" height="4" rx=".8" fill="#0b1230"/><rect x="284" y="55" width="9" height="4" rx=".8" fill="#0b1230"/><rect x="284" y="62" width="9" height="4" rx=".8" fill="#1f4fd6"/><circle cx="288.5" cy="72.5" r="1.8" fill="#0b1230"/>`]];
+document.getElementById('srv').innerHTML=SRV.map(s=>`<g class="s" data-y="${s[1]}">${s[2](s[0])}</g>`).join('');
 
+/* NAS：上面 2U 機架式（兩排各四個橫向抽取盒），下面桌上型（一排八個直立抽取盒） */
+{const st='stroke="currentColor" stroke-opacity=".28"',tray='#2c3447',edge='#56617a',hole='#12161f';
+ const rt=(x,y,on)=>`<g transform="translate(${x} ${y})"><rect width="83" height="34" rx="2" fill="${tray}" stroke="${edge}" stroke-width=".8"/><rect x="17" y="4" width="48" height="26" rx="1" fill="#1d2330"/><rect x="17" y="4" width="48" height="26" fill="url(#nm)"/><circle cx="8.5" cy="17" r="3.4" fill="${hole}" stroke="${edge}" stroke-width=".7"/><path d="M8.5 15V19" stroke="#8b96ad" stroke-width="1.1"/><circle cx="74" cy="11" r="2.1" fill="${on?'#38e07b':'#465066'}"/><circle cx="74" cy="23" r="2.1" fill="#465066"/></g>`;
+ const rear=x=>`<rect x="${x}" y="70" width="18" height="80" rx="2.5" fill="#262d3e" ${st}/><rect x="${x+5.5}" y="80" width="7" height="10" rx="2" fill="${hole}"/><rect x="${x+5.5}" y="130" width="7" height="10" rx="2" fill="${hole}"/>`;
+ document.getElementById('nasA').innerHTML=`<text x="40" y="44" class="lbl" fill="currentColor" font-size="17">RS1226RP+</text><text x="40" y="61" font-size="12.5" fill="currentColor" opacity=".65">資料庫・總站</text>`+rear(40)+rear(462)
+  +`<rect x="58" y="70" width="404" height="80" rx="2" fill="#1b2232" ${st}/>`
+  +[0,1].map(r=>[0,1,2,3].map(c=>rt(63+c*85,74+r*38,r*4+c<4)).join('')).join('')
+  +`<rect x="406" y="74" width="52" height="72" rx="2" fill="#232a3b"/><circle cx="432" cy="94" r="8" fill="${hole}" stroke="${edge}"/><path d="M432 89.6V94" stroke="#5b7cf0" stroke-width="1.5" stroke-linecap="round"/><path d="M428.9 91.4a4.4 4.4 0 1 0 6.2 0" fill="none" stroke="#5b7cf0" stroke-width="1.5" stroke-linecap="round"/><circle cx="422" cy="116" r="2.6" fill="#38e07b"/><circle cx="432" cy="116" r="2.6" fill="#465066"/><circle cx="442" cy="116" r="2.6" fill="#465066"/><rect x="423" y="128" width="18" height="7" rx="3.5" fill="${hole}" stroke="${edge}" stroke-width=".7"/>`;
+ const dt=x=>`<g transform="translate(${x} 356)"><rect width="27.4" height="80" rx="2" fill="${tray}" stroke="${edge}" stroke-width=".8"/><circle cx="13.7" cy="7.5" r="2" fill="#38e07b"/><rect x="7.2" y="15" width="13" height="46" rx="2" fill="#1d2330"/><rect x="7.2" y="15" width="13" height="46" fill="url(#nm)"/><circle cx="13.7" cy="70" r="3.2" fill="${hole}" stroke="${edge}" stroke-width=".7"/><path d="M13.7 68.2V71.8" stroke="#8b96ad" stroke-width="1.1"/></g>`;
+ document.getElementById('nasB').innerHTML=`<text x="135" y="304" class="lbl" fill="currentColor" font-size="17">DS1821+</text><text x="135" y="321" font-size="12.5" fill="currentColor" opacity=".65">照片庫</text>`
+  +`<rect x="150" y="449" width="26" height="8" rx="2" fill="#12161f"/><rect x="344" y="449" width="26" height="8" rx="2" fill="#12161f"/><rect x="135" y="330" width="250" height="122" rx="8" fill="#20283a" ${st}/>`
+  +`<circle cx="151" cy="343" r="2.4" fill="#38e07b"/><circle cx="161" cy="343" r="2.4" fill="#465066"/>`+[0,1,2,3].map(i=>`<circle cx="${177+i*8.5}" cy="343" r="1.9" fill="${i<2?'#38e07b':'#465066'}"/>`).join('')
+  +`<circle cx="368" cy="343" r="5.4" fill="${hole}" stroke="#5b7cf0" stroke-width="1.4"/>`
+  +[0,1,2,3,4,5,6,7].map(k=>dt(143+k*29.5)).join('')
+  +`<rect x="350" y="440.5" width="13" height="6" rx="1" fill="#1f4fd6" stroke="${edge}" stroke-width=".6"/><path d="M147 443.5H330" stroke="${edge}" stroke-width=".8" opacity=".6"/>`;}
 const rl=document.querySelector('.ruler');for(let u=0;u<=40;u+=5){const t=document.createElement('i');t.textContent=String(42-u).padStart(2,'0')+'U';t.style.top=(u*13)+'px';rl.appendChild(t)}
 const rdot=rl.querySelector('b'),spin=document.querySelector('.dial .spin');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -296,6 +350,88 @@ const springs=[...document.querySelectorAll('#srv .s')].map((g,i)=>({g,home:+g.d
 let rackStep=-1,exStep=-1;
 const ex=document.getElementById('explode'),iso=ex.querySelector('.iso'),lys=[...iso.children];
 const es={f:0,fv:0,r:-55,rv:0};
+/* R740 爆炸圖模型：300×460 單位（機身寬×深），前面板在下緣，z 往上。
+   配置參考 Dell 維修手冊「Inside the system」的元件位置，圖形全部自己畫。 */
+const N=lys.length,REST=[0,0,0,0,0,58];let S=.8,K=100;
+function fit(){const w=iso.parentNode,W=w.clientWidth,H=w.clientHeight;S=Math.min(.8,W/700,H/790);K=Math.max(26,(H-460*S*.62-56*S-20)/((N-1)*.866))/S}
+fit();
+{const [Lb,Ld,Lf,Lc,Lg,Ll]=lys;
+ const F=(l,css,tf,inner='')=>{const d=document.createElement('div');d.style.cssText=css+';transform:'+tf;d.innerHTML=inner;l.appendChild(d)};
+ const sv=(w,h,b,vb)=>`<svg viewBox="${vb||`0 0 ${w} ${h}`}" preserveAspectRatio="none" aria-hidden="true">${b}</svg>`;
+ const fc=v=>v[0]=='<'?['',v]:['background:'+v+';',''];
+ // 一個長方體：頂面＋朝前的面＋左右兩面（背面永遠看不到，省掉）
+ const box=(l,o)=>{let [c,i]=fc(o.top);
+  F(l,`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.d}px;${c}`,`translateZ(${o.z+o.h}px)`,i);
+  [c,i]=fc(o.front);F(l,`left:${o.x}px;top:${o.y+o.d-o.h}px;width:${o.w}px;height:${o.h}px;transform-origin:50% 100%;${c}`,`translateZ(${o.z}px) rotateX(-90deg)`,i);
+  F(l,`left:${o.x}px;top:${o.y}px;width:${o.h}px;height:${o.d}px;transform-origin:0 50%;background:linear-gradient(90deg,${o.side[0]},${o.side[1]})`,`translateZ(${o.z}px) rotateY(-90deg)`);
+  F(l,`left:${o.x+o.w-o.h}px;top:${o.y}px;width:${o.h}px;height:${o.d}px;transform-origin:100% 50%;background:linear-gradient(270deg,${o.side[0]},${o.side[1]})`,`translateZ(${o.z}px) rotateY(90deg)`)};
+ const seq=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+ const dimmX=[18,115,152,249].flatMap(b=>[0,1,2,3,4,5].map(i=>b+2.75+i*5.5)),HS=[56,190],COL=[16,108,202];
+
+ /* 1 機殼與主機板 */
+ F(Lb,'left:0;top:0;width:300px;height:460px','translateZ(0)',sv(300,460,
+  `<rect width="300" height="460" rx="3" fill="#111a3a"/><rect x="5" y="3" width="290" height="325" rx="2" fill="#16284a" stroke="#36508f"/>
+  <path d="${seq(14,i=>`M${i*20+20} 4V327`)+seq(16,i=>`M6 ${i*20+14}H294`)}" stroke="#fff" stroke-opacity=".06"/>
+  <rect x="12" y="4" width="106" height="138" fill="#0c1430" stroke="#4a62a3" stroke-dasharray="3 3"/><path d="M65 4V142" stroke="#4a62a3" stroke-dasharray="3 3"/>
+  <path d="M118 120H136V150M168 132V152M214 96V146H196M150 68V96M60 150V160M250 110V150" fill="none" stroke="#4f6fc4" stroke-opacity=".8"/>
+  ${HS.map(x=>`<rect x="${x+5}" y="181" width="44" height="50" rx="2" fill="#0b1530" stroke="#7f97d6"/><rect x="${x+11}" y="188" width="32" height="36" fill="none" stroke="#c9a84a" stroke-width="5" stroke-dasharray="1 1.6" opacity=".85"/><circle cx="${x+3}" cy="172" r="2" fill="#c3cadb"/><circle cx="${x+51}" cy="172" r="2" fill="#c3cadb"/><circle cx="${x+3}" cy="240" r="2" fill="#c3cadb"/><circle cx="${x+51}" cy="240" r="2" fill="#c3cadb"/>`).join('')}
+  <path d="${dimmX.map(x=>`M${x} 160V252`).join('')}" stroke="#060b1e" stroke-width="3.4"/><path d="${dimmX.map(x=>`M${x} 157V160M${x} 252V255`).join('')}" stroke="#e9ecf2" stroke-width="3"/>
+  <path d="${COL.map(x=>`M${x} 22V118`).join('')}" stroke="#060b1e" stroke-width="5"/><path d="${COL.map(x=>`M${x} 26V114`).join('')}" stroke="#c9a84a" stroke-width="1" stroke-dasharray="1 1.5"/>
+  <rect x="206" y="6" width="80" height="32" rx="1.5" fill="#1c3a7a" stroke="#5b7cf0"/>${seq(4,i=>`<rect x="${211+i*18.5}" y="1.5" width="15" height="11" fill="#c3cadb"/>`)}<rect x="232" y="18" width="26" height="14" fill="#0b1530"/>
+  <rect x="216" y="54" width="58" height="42" rx="1.5" fill="#17306a" stroke="#5b7cf0"/><rect x="232" y="64" width="22" height="20" fill="#0b1530"/><path d="M220 60H228M220 90H228M262 60H270" stroke="#c9a84a" stroke-width="2"/>
+  <rect x="133" y="98" width="30" height="30" fill="#8a93a8"/><path d="${seq(7,i=>`M${136+i*4} 99V127`)}" stroke="#565f78" stroke-width="1.6"/>
+  <circle cx="150" cy="60" r="7" fill="#c9cdd5" stroke="#8a93a8"/><rect x="176" y="20" width="16" height="30" fill="#0b1530" stroke="#4f6fc4"/><rect x="124" y="14" width="20" height="16" fill="#0b1530" stroke="#4f6fc4"/>
+  ${seq(6,i=>`<rect x="${27+i*46.8}" y="266" width="11" height="6" fill="#e9ecf2"/>`)}
+  <rect x="6" y="332" width="288" height="124" fill="#0e1632" stroke="#36508f"/><path d="M79.5 334V454M150.5 334V454M221.5 334V454" stroke="#36508f" stroke-width="2"/><path d="${seq(5,i=>`M12 ${352+i*22}H288`)}" stroke="#fff" stroke-opacity=".05"/>`));
+ const wl='#141d42,#2a3a6e 93%,#6272a6 93%';
+ F(Lb,`left:0;top:0;width:56px;height:460px;transform-origin:0 50%;background:linear-gradient(90deg,${wl})`,'rotateY(-90deg)');
+ F(Lb,`left:244px;top:0;width:56px;height:460px;transform-origin:100% 50%;background:linear-gradient(270deg,${wl})`,'rotateY(90deg)');
+ F(Lb,'left:0;top:-56px;width:300px;height:56px;transform-origin:50% 100%','rotateX(-90deg)',sv(300,56,
+  `<rect width="300" height="56" fill="#1a2550"/><rect x="13" y="27" width="50" height="27" fill="#0b1330"/><rect x="66" y="27" width="50" height="27" fill="#0b1330"/>${COL.map(x=>seq(x<100?2:3,i=>`<rect x="${x+2}" y="${4+i*(x<100?11:16)}" width="76" height="${x<100?8:12}" fill="#0b1330"/>`)).join('')}<rect x="124" y="42" width="70" height="10" fill="#0b1330"/>`));
+ const earF=(r)=>sv(13,56,`<rect width="13" height="56" fill="#2b3761"/><circle cx="6.5" cy="8" r="2.4" fill="#060b1f"/><circle cx="6.5" cy="48" r="2.4" fill="#060b1f"/>${r?'<circle cx="6.5" cy="22" r="3" fill="#0b1230" stroke="#38e07b" stroke-width="1.4"/><rect x="3.5" y="30" width="6" height="4" fill="#1f4fd6"/>':'<path d="M6.5 18V38" stroke="#1f4fd6" stroke-width="2.6" stroke-linecap="round"/>'}`);
+ box(Lb,{x:-13,y:447,w:13,d:13,z:0,h:56,top:'#3a4878',front:earF(0),side:['#1a2550','#33427a']});
+ box(Lb,{x:300,y:447,w:13,d:13,z:0,h:56,top:'#3a4878',front:earF(1),side:['#1a2550','#33427a']});
+
+ /* 2 前置硬碟：上面一條通風格，下面兩排各四顆 3.5 吋；後面立著背板 */
+ const cad=(x,y,w,h)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="1" fill="#2e3b68" stroke="#6e7fbb" stroke-width=".7"/><rect x="2" y="2" width="${w-26}" height="${h-4}" fill="#141b3a"/><path d="${seq(Math.floor((h-5)/3),i=>`M3 ${3.5+i*3}H${w-25}`)}" stroke="#4a5a92" stroke-width="1" stroke-dasharray="1.2 1.6"/><circle cx="${w-20}" cy="${h/2}" r="1.5" fill="#38e07b"/><rect x="${w-15}" y="2.5" width="12.5" height="${h-5}" rx="1" fill="#b4bcd0"/><rect x="${w-12}" y="${h/2-1.4}" width="6" height="2.8" fill="#ff5a36"/></g>`;
+ box(Ld,{x:8,y:346,w:284,d:106,z:1,h:52,side:['#3a4462','#8f99b0'],
+  top:sv(284,106,`<rect width="284" height="106" fill="#18213f"/>`+seq(4,k=>{const x=k*71+1.5;return `<rect x="${x}" y="2" width="68" height="102" rx="1.5" fill="#2e3b68" stroke="#6e7fbb" stroke-width=".8"/><rect x="${x+4}" y="7" width="60" height="88" rx="2" fill="#b0b8c9"/><rect x="${x+9}" y="15" width="50" height="42" fill="#f1f3f7"/><path d="M${x+13} 22H${x+44}M${x+13} 28H${x+52}M${x+13} 34H${x+38}" stroke="#7d87a0" stroke-width="1.6"/><rect x="${x+13}" y="42" width="12" height="9" fill="#1f4fd6"/><rect x="${x+46}" y="44" width="9" height="7" fill="#ff5a36"/><circle cx="${x+34}" cy="74" r="13" fill="none" stroke="#8f99b0" stroke-width="1.2"/><circle cx="${x+34}" cy="74" r="3" fill="#8f99b0"/><circle cx="${x+8}" cy="11" r="1.6" fill="#59627c"/><circle cx="${x+60}" cy="11" r="1.6" fill="#59627c"/><circle cx="${x+8}" cy="91" r="1.6" fill="#59627c"/><circle cx="${x+60}" cy="91" r="1.6" fill="#59627c"/><rect x="${x+4}" y="97" width="60" height="5" fill="#b4bcd0"/>`})),
+  front:sv(284,52,`<rect width="284" height="52" fill="#18213f"/><rect x="1.5" y="1.5" width="281" height="11" fill="#10173a"/><path d="${seq(4,i=>`M3 ${3.5+i*2.6}H281`)}" stroke="#4a5a92" stroke-width="1.1" stroke-dasharray="1.3 1.6"/><rect x="8" y="3.5" width="28" height="7" fill="#d0d5e0"/><rect x="186" y="3.5" width="84" height="7" rx="1" fill="#0b1230" stroke="#6e7fbb" stroke-width=".6"/>`+seq(2,r=>seq(4,c=>cad(c*71+1.5,14.5+r*18.5,68,17))))});
+ F(Ld,'left:10px;top:288px;width:280px;height:50px;transform-origin:50% 100%','translateZ(1px) rotateX(-90deg)',sv(280,50,
+  `<rect width="280" height="50" fill="#0e5a36" stroke="#2fb36b"/>${seq(2,r=>seq(4,c=>`<rect x="${14+c*71}" y="${12+r*19}" width="40" height="8" fill="#0a0f1e"/><rect x="${58+c*71}" y="${13+r*19}" width="6" height="6" fill="#c9a84a"/>`))}<rect x="120" y="2" width="40" height="7" fill="#0a0f1e"/>`));
+
+ /* 3 風扇、導風罩、電源 */
+ box(Lf,{x:10,y:282,w:280,d:44,z:1,h:50,side:['#0b1230','#27335c'],
+  top:sv(280,44,seq(6,i=>{const x=i*46.8+1,cx=x+22;return `<rect x="${x}" y="1" width="44" height="42" rx="2" fill="#1b2548" stroke="#5e6fab"/><circle cx="${cx}" cy="22" r="17.5" fill="#0b1230" stroke="#6e7fbb"/><path d="M${cx-17} 22H${cx+17}M${cx} 5V39M${cx-12} 10L${cx+12} 34M${cx+12} 10L${cx-12} 34" stroke="#5565a0"/><circle cx="${cx}" cy="22" r="6.5" fill="#27335c" stroke="#8fa0d6"/><rect x="${x+3}" y="3" width="12" height="5" rx="1" fill="#ff5a36"/>`})),
+  front:sv(280,50,`<rect width="280" height="50" fill="#141c3c"/>`+seq(6,i=>{const cx=i*46.8+23;return `<rect x="${cx-22}" y="2" width="44" height="46" rx="2" fill="#1b2548" stroke="#5e6fab"/><circle cx="${cx}" cy="25" r="19" fill="#0b1230" stroke="#6e7fbb"/><circle cx="${cx}" cy="25" r="13" fill="none" stroke="#5565a0"/><circle cx="${cx}" cy="25" r="6" fill="#27335c" stroke="#8fa0d6"/><path d="M${cx-19} 25H${cx+19}M${cx} 6V44" stroke="#5565a0"/>`}))});
+ box(Lf,{x:13,y:5,w:104,d:136,z:1,h:28,front:'#7f89a1',side:['#59627c','#aab2c4'],
+  top:sv(104,136,seq(2,k=>{const x=k*53;return `<rect x="${x+.5}" y=".5" width="50" height="135" rx="1.5" fill="#b9c0cf" stroke="#e9ecf2"/><rect x="${x+6}" y="3" width="38" height="9" rx="2" fill="#ff5a36"/><rect x="${x+8}" y="18" width="20" height="14" fill="#0b1230"/><circle cx="${x+38}" cy="25" r="3" fill="#38e07b"/><rect x="${x+7}" y="42" width="36" height="40" fill="#f1f3f7"/><path d="M${x+11} 49H${x+38}M${x+11} 55H${x+32}M${x+11} 61H${x+36}M${x+11} 67H${x+28}" stroke="#7d87a0" stroke-width="1.5"/><rect x="${x+11}" y="72" width="8" height="6" fill="#1f4fd6"/><path d="${seq(7,i=>`M${x+7} ${94+i*5.5}H${x+43}`)}" stroke="#59627c" stroke-width="2.4" stroke-dasharray="5 2.5"/>`}))});
+ F(Lf,'left:15px;top:148px;width:270px;height:130px','translateZ(54px)',sv(270,130,
+  `<path d="M6 0H264a6 6 0 0 1 6 6V124a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6Z" fill="#b9c8ff" fill-opacity=".1" stroke="#c9d4ff" stroke-opacity=".7" stroke-width="1.4"/><rect x="38" y="16" width="62" height="98" rx="4" fill="#b9c8ff" fill-opacity=".08" stroke="#c9d4ff" stroke-opacity=".5"/><rect x="172" y="16" width="62" height="98" rx="4" fill="#b9c8ff" fill-opacity=".08" stroke="#c9d4ff" stroke-opacity=".5"/><path d="M135 4V126M6 118H264M6 12H264" stroke="#c9d4ff" stroke-opacity=".35"/><rect x="112" y="52" width="46" height="26" rx="2" fill="#f1f3f7" fill-opacity=".6"/><path d="M117 60H152M117 66H146M117 72H150" stroke="#36508f" stroke-opacity=".7" stroke-width="1.4"/>`));
+
+ /* 4 處理器散熱鰭片 ×2、記憶體 24 條（每顆處理器左右各 6） */
+ HS.forEach(x=>box(Lc,{x,y:168,w:54,d:76,z:1,h:46,side:['#59627c','#aeb6c8'],front:'repeating-linear-gradient(90deg,#c5cad6 0 1.5px,#59627c 1.5px 3px)',
+  top:sv(54,76,`<rect width="54" height="76" fill="#d5d9e2"/><path d="${seq(17,i=>`M${3+i*3} 1V75`)}" stroke="#7f89a1" stroke-width="1.3"/><rect x=".6" y=".6" width="52.8" height="74.8" fill="none" stroke="#f1f3f7" stroke-width="1.2"/><rect x="0" y="33" width="54" height="10" fill="#aeb6c8"/><circle cx="5" cy="5" r="2.6" fill="#3b4670"/><circle cx="49" cy="5" r="2.6" fill="#3b4670"/><circle cx="5" cy="71" r="2.6" fill="#3b4670"/><circle cx="49" cy="71" r="2.6" fill="#3b4670"/>`)}));
+ dimmX.forEach(x=>F(Lc,`left:${x}px;top:160px;width:22px;height:92px;transform-origin:0 50%;background:repeating-linear-gradient(0deg,transparent 0 9px,#17804a 9px 11.5px),linear-gradient(90deg,#c9a84a 0 3px,#17804a 3px 7px,#0a1024 7px 17px,#17804a 17px)`,'translateZ(1px) rotateY(-90deg)'));
+ F(Lc,'left:16px;top:154px;width:270px;height:104px','translateZ(23.5px)',sv(0,0,`<path d="${dimmX.map(x=>`M${x} 160V252`).join('')}" stroke="#38e07b" stroke-width="2"/><path d="${dimmX.map(x=>`M${x} 156V160M${x} 252V256`).join('')}" stroke="#f1f3f7" stroke-width="3"/>`,'16 154 270 104'));
+
+ /* 5 轉接卡上的三張推論卡：T4、T4、A2000 */
+ const t4=`<rect width="52" height="118" rx="2" fill="#1f4fd6"/><rect x="0" y="0" width="52" height="7" fill="#d0d5e0"/><rect x="4" y="12" width="44" height="76" rx="2" fill="#173fb3" stroke="#8fa9ff"/><text x="26" y="57" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="20" fill="#fff">T4</text><rect x="3" y="92" width="46" height="24" fill="#0b1230"/><path d="${seq(11,i=>`M${6+i*4} 92V116`)}" stroke="#d0d5e0" stroke-width="1.6"/>`;
+ const a2=`<rect width="52" height="118" rx="2" fill="#17693c"/><rect x="0" y="0" width="52" height="7" fill="#d0d5e0"/><rect x="4" y="12" width="44" height="40" rx="2" fill="#0f4a2a" stroke="#5fe09a"/><text x="26" y="36" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="11" fill="#fff">A2000</text><circle cx="26" cy="84" r="21" fill="#0b1230" stroke="#2fb36b" stroke-width="2"/><path d="M26 63V105M5 84H47M11 69L41 99M41 69L11 99" stroke="#2fb36b" stroke-opacity=".7"/><circle cx="26" cy="84" r="7" fill="#17693c" stroke="#5fe09a"/>`;
+ COL.forEach((x,k)=>{
+  F(Lg,`left:${x}px;top:8px;width:50px;height:118px;transform-origin:0 50%;background:linear-gradient(90deg,#0e5a36 0 12px,#070c1e 12px 15.5px,#0e5a36 15.5px 30px,#070c1e 30px 33.5px,#0e5a36 33.5px)`,'translateZ(2px) rotateY(-90deg)');
+  F(Lg,`left:${x-2}px;top:${5-52}px;width:66px;height:52px;transform-origin:50% 100%;background:radial-gradient(circle,#27335c 1.3px,transparent 1.6px) 0 0/6px 6px,#8f99b0`,'translateZ(2px) rotateX(-90deg)');
+  box(Lg,{x:x+1,y:8,w:52,d:118,z:30,h:14,top:sv(52,118,k<2?t4:a2),front:k<2?'repeating-linear-gradient(90deg,#d0d5e0 0 1.5px,#0d2a80 1.5px 4px)':'linear-gradient(#1f8a50,#0f4a2a)',side:k<2?['#0d2a80','#2a57d9']:['#0c3d22','#229457']})});
+
+ /* 6 上蓋：半透明，看得到卡榫、接縫與標籤 */
+ F(Ll,'left:0;top:0;width:300px;height:460px','translateZ(0)',sv(300,460,
+  `<rect x="1" y="1" width="298" height="458" rx="5" fill="#dfe3ea" fill-opacity=".42" stroke="#fff" stroke-width="2"/><path d="M2 338H298" stroke="#fff" stroke-width="1.5"/><path d="M24 20V318M276 20V318" stroke="#fff" stroke-opacity=".5"/>
+  <text x="150" y="196" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="27" fill="#1f4fd6">PowerEdge R740</text>
+  <rect x="36" y="44" width="92" height="58" rx="2" fill="#fff" fill-opacity=".85"/><path d="M44 56H96M44 64H118M44 72H88M44 80H110M44 88H74" stroke="#5b6890" stroke-width="2"/><rect x="100" y="80" width="18" height="14" fill="#15171c" fill-opacity=".7"/>
+  <rect x="112" y="270" width="76" height="34" rx="5" fill="#aab3c8" stroke="#fff"/><rect x="120" y="279" width="46" height="16" rx="3" fill="#1f4fd6"/><circle cx="177" cy="287" r="5" fill="#59627c" stroke="#fff"/><path d="M174 287H180" stroke="#fff" stroke-width="1.4"/>
+  <path d="${seq(4,i=>`M40 ${372+i*18}H260`)}" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><circle cx="12" cy="12" r="2.6" fill="#59627c"/><circle cx="288" cy="12" r="2.6" fill="#59627c"/><circle cx="12" cy="448" r="2.6" fill="#59627c"/><circle cx="288" cy="448" r="2.6" fill="#59627c"/>`));
+}
+
 const nodes=document.querySelectorAll('#compute .node');
 const $=id=>document.getElementById(id);
 ['nasA','nasB','sync','snap','links','bak'].forEach(i=>$(i).style.transition='opacity .6s');
@@ -323,17 +459,16 @@ function tick(){
   sp.g.setAttribute('transform',`translate(0 ${sp.x.toFixed(1)})`);
  });
 {const r=ex.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
- const tf=Math.max(0,exStep+1)/5,tr=-55+p*70;
+ const tf=Math.max(0,exStep+1)/N,tr=-55+p*70;
  if(reduce){es.f=tf;es.r=tr}else{es.fv+=(tf-es.f)*.05;es.fv*=.8;es.f+=es.fv;es.rv+=(tr-es.r)*.04;es.rv*=.82;es.r+=es.rv}
- const k=innerWidth<800?56:124;
- const lift=lys.map((l,i)=>Math.max(0,Math.min(1,es.f*5-(4-i))));
- let acc=0;const z=lift.map((v,i)=>{if(i)acc+=v;return i*8+acc*k});
+ const lift=lys.map((l,i)=>Math.max(0,Math.min(1,es.f*N-(N-1-i))));
+ let acc=0;const z=lift.map((v,i)=>{if(i)acc+=v;return REST[i]+acc*K});
  spin.style.transform=`rotate(${reduce?0:(p*25).toFixed(2)}deg)`;spin.style.transformOrigin='400px 400px';
- iso.style.transform=`translateY(${(acc*k*.52).toFixed(1)}px) rotateX(60deg) rotateZ(${es.r.toFixed(2)}deg)`;
+ iso.style.transform=`translateY(${(acc*K*S*.45).toFixed(1)}px) rotateX(60deg) rotateZ(${es.r.toFixed(2)}deg) scale3d(${S},${S},${S})`;
  lys.forEach((l,i)=>{l.style.transform=`translateZ(${z[i].toFixed(1)}px) rotateZ(${(lift[i]*(i%2?6:-6)).toFixed(2)}deg)`});}
  requestAnimationFrame(tick);
 }
-addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+addEventListener('scroll',update,{passive:true});addEventListener('resize',()=>{fit();update()});
 update();tick();
 }
 </script>
