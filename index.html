@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LH317 的機房與筆記</title>
-<meta name="claude:search" content="一個 HomeLab 玩家的個人網站，像產品發表頁一樣捲動：機櫃裡的伺服器帶著彈簧阻尼滑進定位組成叢集，接著兩台 NAS 互相備份，再來一台台運算節點登場，最後用一條 10G 骨幹把全部串起來，每捲一下跳出一個特點。下面是經歷、照片與聯絡方式。">
+<meta name="claude:search" content="一個 HomeLab 玩家的個人網站，像產品發表頁一樣捲動：機櫃裡的伺服器帶著彈簧阻尼滑進定位組成叢集，接著三台 NAS 分工備份，再來一台台運算節點登場，最後用一條 10G 骨幹把全部串起來，每捲一下跳出一個特點。下面是經歷、照片與聯絡方式。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -121,7 +121,7 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 
 <header><div class="frame"></div><div class="wrap">
   <h1>一間住在家裡的<br>小型資料中心。</h1>
-  <p>我是 LH317。三台伺服器組成叢集、兩台 NAS 互相照應，再加上一排運算節點，平常讓好幾個 AI 在上面開會、互相審查。往下捲，一層一層看。</p>
+  <p>我是 LH317。三台伺服器組成叢集、三台 NAS 分工備份，再加上一排運算節點，平常讓好幾個 AI 在上面開會、互相審查。往下捲，一層一層看。</p>
   <a class="btn" href="#rack">開始參觀</a><a class="btn ghost" href="https://github.com/T910317">GitHub</a><a class="btn ghost" href="https://x.com/soumi_317">X</a>
   <div class="hint">往下捲<i></i></div>
 </div></header>
@@ -170,26 +170,31 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
  </div>
 </div>
 
-<div class="ch light" id="nas" data-steps="4">
+<div class="ch light" id="nas" data-steps="5">
  <div class="band" aria-hidden="true"></div>
  <div class="stage">
   <div>
    <p class="kicker">第二層・儲存</p>
-   <h2>兩台 NAS，<br>互相當對方的保險。</h2>
+   <h2>三台 NAS，<br>熱的在家，<br>溫的放遠方。</h2>
    <div class="feats"></div><div class="dots"></div>
   </div>
-  <svg class="art" viewBox="0 0 520 520" role="img" aria-label="上面是機架式的 RS1226RP+，下面是桌上型的 DS1821+，兩條方向相反的線代表雙向備份">
+  <svg class="art" viewBox="0 0 520 520" role="img" aria-label="上面是機架式的 RS1226RP+ 總站；左下是桌上型的 DS1821+，照片往上同步進總站；右下虛線框裡是放在遠方的 DS1019+，總站和照片庫都把重要資料備份過去">
    <defs><pattern id="nm" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#0d1119"/><circle cx="3" cy="3" r=".8" fill="#0d1119"/></pattern></defs>
-   <g fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1.5"><path d="M0 110H40M480 110H520M260 150V330M40 172H480"/></g>
+   <g fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1.5"><path d="M0 110H40M480 110H520M40 172H480M0 476H185M335 476H520"/></g>
    <g id="nasA"></g>
    <g id="nasB"></g>
+   <g id="nasC"></g>
    <g id="sync" opacity="0" fill="none" stroke-width="5">
-    <path class="flow" d="M96 160 C66 250 66 352 127 390" stroke="#1f4fd6"/>
-    <path class="flow" d="M393 390 C454 352 454 250 424 160" stroke="#ff5a36"/>
-    <text x="112" y="214" class="lbl" fill="#1f4fd6" stroke="none">↓ 備份過去</text>
-    <text x="408" y="214" class="lbl" fill="#ff5a36" stroke="none" text-anchor="end">備份回來 ↑</text>
+    <path class="flow" d="M196 312 C196 250 206 205 206 160" stroke="#1f4fd6"/>
+    <text x="216" y="246" class="lbl" fill="#1f4fd6" stroke="none">照片進總站 ↑</text>
    </g>
-   <g id="snap" opacity="0"><rect x="185" y="228" width="150" height="48" rx="24" fill="#38e07b"/><text x="260" y="258" text-anchor="middle" class="lbl" fill="#06210f">快照＋版本</text></g>
+   <g id="warm" opacity="0" fill="none" stroke-width="5">
+    <path class="flow" d="M430 160 C430 200 424 236 424 262" stroke="#ff5a36"/>
+    <path class="flow" d="M234 372 C270 372 296 372 330 372" stroke="#1f4fd6"/>
+    <text x="418" y="214" class="lbl" fill="#ff5a36" stroke="none" text-anchor="end">重要資料 ↓</text>
+    <text x="282" y="360" class="lbl" fill="#1f4fd6" stroke="none" text-anchor="middle">照片 →</text>
+   </g>
+   <g id="snap" opacity="0"><rect x="185" y="452" width="150" height="48" rx="24" fill="#38e07b"/><text x="260" y="482" text-anchor="middle" class="lbl" fill="#06210f">快照＋版本</text></g>
   </svg>
  </div>
 </div>
@@ -263,9 +268,10 @@ const FEATS={
   ["第二層・硬碟",`前置 ${R740_BAYS} 個 2.5 吋熱插拔硬碟槽，壞一顆拔掉換新，服務不停。`],
   ["第一層・主機板","所有東西最後都回到這塊板子上。拆完了，該裝回去了。"]],
  nas:[
-  ["RS1226RP+ ・ 資料庫與總站","八槽機架式，目前裝 4 顆 20TB 原廠碟做雙同位保護，加兩顆 800GB SSD 當快取，20G 聚合網路。"],
-  ["DS1821+ ・ 照片庫","同樣是八槽，家裡的照片和影片都住在這裡。"],
-  ["雙向互相備份","兩台各自是主角，也是對方的備份目的地。任何一台壞掉，另一台身上都有完整一份。"],
+  ["RS1226RP+ ・ 總站","八槽機架式，4 顆 20TB 原廠碟做雙同位保護，加兩顆 800GB SSD 當快取，20G 聚合網路。資料庫、伺服器備份，所有東西的正本都在這裡。"],
+  ["DS1821+ ・ 照片與時光機","同樣是八槽。家裡的照片和影片住在這裡，全家 Mac 的時光機也只放這一台。"],
+  ["照片也進總站","照片庫再同步一份到總站。兩台各有一份，哪台倒下，照片都還在。"],
+  ["DS1019+ ・ 溫備份","五槽桌上型，只收最重要的東西：伺服器備份和照片庫。不熱也不冷，平常不碰，要用時拿得到；之後會搬去機房或信得過的地方，就算家裡出事也帶不走全部。"],
   ["快照與版本","Btrfs 快照加上多版本保留，就算誤刪或中了勒索病毒，也能倒帶回昨天。"]],
  compute:[
   ["W680 工作站","i7-13700K 配 192GB ECC 記憶體，接 72GB 顯存的 RTX PRO 5000，跑大模型和長時間任務。"],
@@ -276,7 +282,7 @@ const FEATS={
   ["R740xd 裡的推論卡","兩張 T4、一張 A2000，跑語音辨識、語音合成和向量檢索這類小而多的活。"]],
  net:[
   ["10G 骨幹","機櫃叢集、NAS、運算節點，全都接在同一條 10G 骨幹上。"],
-  ["NAS 走 20G 聚合","資料庫那台 NAS 用兩條線綁成一條粗管子，大家同時來讀寫也不塞車。"],
+  ["NAS 走 20G 聚合","總站那台 NAS 用兩條線綁成一條粗管子，大家同時來讀寫也不塞車。"],
   ["運算節點各自接上","工作站與 Mac 各接各的線，搬大模型和跑備份不用搶路。"],
   ["遠端管理口","每台伺服器都有獨立的遠端管理口，當機也能從遠端開機、看畫面救援。"]]
 };
@@ -407,21 +413,26 @@ document.getElementById('srv').innerHTML=SRV.map(s=>`<g class="s" data-y="${s[1]
  document.getElementById('pend').innerHTML=`<path d="M70 366H350" stroke="#ff5a36" stroke-opacity=".55" stroke-dasharray="3 5"/><rect x="82" y="375" width="106" height="20" rx="10" fill="#060b1f" stroke="#ff5a36" stroke-width="1.2" stroke-dasharray="4 3"/><text x="135" y="389.6" text-anchor="middle" class="lbl" font-size="12.5" fill="#ff5a36">即將上架 ×3</text><text x="338" y="389" text-anchor="end" font-size="10.5" fill="#fff" opacity=".55">滑軌到貨後上架</text>`
   +XE.map(([x,y])=>`<g transform="translate(${x} ${y})">${xe('PowerEdge XE2420')}</g>`).join('');}
 
-/* NAS：上面 2U 機架式（兩排各四個橫向抽取盒），下面桌上型（一排八個直立抽取盒） */
+/* NAS：上面 2U 機架式總站（兩排各四個橫向抽取盒）；左下八槽桌上型；右下五槽桌上型放在「遠方」虛線框裡 */
 {const st='stroke="currentColor" stroke-opacity=".28"',tray='#2c3447',edge='#56617a',hole='#12161f';
  const rt=(x,y,on)=>`<g transform="translate(${x} ${y})"><rect width="83" height="34" rx="2" fill="${tray}" stroke="${edge}" stroke-width=".8"/><rect x="17" y="4" width="48" height="26" rx="1" fill="#1d2330"/><rect x="17" y="4" width="48" height="26" fill="url(#nm)"/><circle cx="8.5" cy="17" r="3.4" fill="${hole}" stroke="${edge}" stroke-width=".7"/><path d="M8.5 15V19" stroke="#8b96ad" stroke-width="1.1"/><circle cx="74" cy="11" r="2.1" fill="${on?'#38e07b':'#465066'}"/><circle cx="74" cy="23" r="2.1" fill="#465066"/></g>`;
  const rear=x=>`<rect x="${x}" y="70" width="18" height="80" rx="2.5" fill="#262d3e" ${st}/><rect x="${x+5.5}" y="80" width="7" height="10" rx="2" fill="${hole}"/><rect x="${x+5.5}" y="130" width="7" height="10" rx="2" fill="${hole}"/>`;
- document.getElementById('nasA').innerHTML=`<text x="40" y="44" class="lbl" fill="currentColor" font-size="17">RS1226RP+</text><text x="40" y="61" font-size="12.5" fill="currentColor" opacity=".65">資料庫・總站</text>`+rear(40)+rear(462)
+ document.getElementById('nasA').innerHTML=`<text x="40" y="44" class="lbl" fill="currentColor" font-size="17">RS1226RP+</text><text x="40" y="61" font-size="12.5" fill="currentColor" opacity=".65">總站・資料庫</text>`+rear(40)+rear(462)
   +`<rect x="58" y="70" width="404" height="80" rx="2" fill="#1b2232" ${st}/>`
   +[0,1].map(r=>[0,1,2,3].map(c=>rt(63+c*85,74+r*38,r*4+c<4)).join('')).join('')
   +`<rect x="406" y="74" width="52" height="72" rx="2" fill="#232a3b"/><circle cx="432" cy="94" r="8" fill="${hole}" stroke="${edge}"/><path d="M432 89.6V94" stroke="#5b7cf0" stroke-width="1.5" stroke-linecap="round"/><path d="M428.9 91.4a4.4 4.4 0 1 0 6.2 0" fill="none" stroke="#5b7cf0" stroke-width="1.5" stroke-linecap="round"/><circle cx="422" cy="116" r="2.6" fill="#38e07b"/><circle cx="432" cy="116" r="2.6" fill="#465066"/><circle cx="442" cy="116" r="2.6" fill="#465066"/><rect x="423" y="128" width="18" height="7" rx="3.5" fill="${hole}" stroke="${edge}" stroke-width=".7"/>`;
- const dt=x=>`<g transform="translate(${x} 356)"><rect width="27.4" height="80" rx="2" fill="${tray}" stroke="${edge}" stroke-width=".8"/><circle cx="13.7" cy="7.5" r="2" fill="#38e07b"/><rect x="7.2" y="15" width="13" height="46" rx="2" fill="#1d2330"/><rect x="7.2" y="15" width="13" height="46" fill="url(#nm)"/><circle cx="13.7" cy="70" r="3.2" fill="${hole}" stroke="${edge}" stroke-width=".7"/><path d="M13.7 68.2V71.8" stroke="#8b96ad" stroke-width="1.1"/></g>`;
- document.getElementById('nasB').innerHTML=`<text x="135" y="304" class="lbl" fill="currentColor" font-size="17">DS1821+</text><text x="135" y="321" font-size="12.5" fill="currentColor" opacity=".65">照片庫</text>`
-  +`<rect x="150" y="449" width="26" height="8" rx="2" fill="#12161f"/><rect x="344" y="449" width="26" height="8" rx="2" fill="#12161f"/><rect x="135" y="330" width="250" height="122" rx="8" fill="#20283a" ${st}/>`
-  +`<circle cx="151" cy="343" r="2.4" fill="#38e07b"/><circle cx="161" cy="343" r="2.4" fill="#465066"/>`+[0,1,2,3].map(i=>`<circle cx="${177+i*8.5}" cy="343" r="1.9" fill="${i<2?'#38e07b':'#465066'}"/>`).join('')
-  +`<circle cx="368" cy="343" r="5.4" fill="${hole}" stroke="#5b7cf0" stroke-width="1.4"/>`
-  +[0,1,2,3,4,5,6,7].map(k=>dt(143+k*29.5)).join('')
-  +`<rect x="350" y="440.5" width="13" height="6" rx="1" fill="#1f4fd6" stroke="${edge}" stroke-width=".6"/><path d="M147 443.5H330" stroke="${edge}" stroke-width=".8" opacity=".6"/>`;}
+ const dt=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="27.4" height="80" rx="2" fill="${tray}" stroke="${edge}" stroke-width=".8"/><circle cx="13.7" cy="7.5" r="2" fill="#38e07b"/><rect x="7.2" y="15" width="13" height="46" rx="2" fill="#1d2330"/><rect x="7.2" y="15" width="13" height="46" fill="url(#nm)"/><circle cx="13.7" cy="70" r="3.2" fill="${hole}" stroke="${edge}" stroke-width=".7"/><path d="M13.7 68.2V71.8" stroke="#8b96ad" stroke-width="1.1"/></g>`;
+ /* 桌上型機身：n 個直立抽取盒，原點在機身左上角，外面再整組縮小擺位 */
+ const desk=(n,leds)=>{const w=16+n*29.5;return `<rect x="15" y="119" width="26" height="8" rx="2" fill="#12161f"/><rect x="${w-41}" y="119" width="26" height="8" rx="2" fill="#12161f"/><rect width="${w}" height="122" rx="8" fill="#20283a" ${st}/>`
+  +`<circle cx="16" cy="13" r="2.4" fill="#38e07b"/><circle cx="26" cy="13" r="2.4" fill="#465066"/>`+[...Array(leds)].map((_,i)=>`<circle cx="${42+i*8.5}" cy="13" r="1.9" fill="${i<2?'#38e07b':'#465066'}"/>`).join('')
+  +`<circle cx="${w-17}" cy="13" r="5.4" fill="${hole}" stroke="#5b7cf0" stroke-width="1.4"/>`
+  +[...Array(n)].map((_,k)=>dt(8+k*29.5,26)).join('')
+  +`<rect x="${w-35}" y="110.5" width="13" height="6" rx="1" fill="#1f4fd6" stroke="${edge}" stroke-width=".6"/><path d="M12 113.5H${w-55}" stroke="${edge}" stroke-width=".8" opacity=".6"/>`};
+ document.getElementById('nasB').innerHTML=`<text x="24" y="290" class="lbl" fill="currentColor" font-size="17">DS1821+</text><text x="24" y="307" font-size="12.5" fill="currentColor" opacity=".65">照片・時光機</text>`
+  +`<g transform="translate(24 318) scale(.8)">${desk(8,4)}</g>`;
+ document.getElementById('nasC').innerHTML=`<rect x="334" y="266" width="166" height="166" rx="14" fill="none" stroke="#f5a524" stroke-width="1.4" stroke-dasharray="5 4"/><text x="490" y="284" text-anchor="end" font-size="11" fill="#f5a524">遠方</text>`
+  +`<text x="348" y="290" class="lbl" fill="currentColor" font-size="17">DS1019+</text><text x="348" y="307" font-size="12.5" fill="currentColor" opacity=".65">溫備份・異地</text>`
+  +`<g transform="translate(350 318) scale(.8)">${desk(5,2)}</g>`;}
 const rl=document.querySelector('.ruler');for(let u=0;u<=40;u+=5){const t=document.createElement('i');t.textContent=String(42-u).padStart(2,'0')+'U';t.style.top=(u*13)+'px';rl.appendChild(t)}
 const rdot=rl.querySelector('b'),spin=document.querySelector('.dial .spin');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -536,7 +547,7 @@ fit();
 
 const nodes=document.querySelectorAll('#compute .node');
 const $=id=>document.getElementById(id);
-['nasA','nasB','sync','snap','links','bak','pend'].forEach(i=>$(i).style.transition='opacity .6s');
+['nasA','nasB','nasC','sync','warm','snap','links','bak','pend'].forEach(i=>$(i).style.transition='opacity .6s');
 
 function update(){
  const vh=innerHeight;
@@ -550,7 +561,7 @@ function update(){
   c.dots.forEach((e,i)=>e.classList.toggle('on',i<=s));
   if(c.id=='explode')exStep=s;
   if(c.id=='rack'){rackStep=s;rdot.style.top=s<0?'-20px':(['14%','32%','50%','23%','78%'][s]);$('links').style.opacity=s>=2?1:0;$('bak').style.opacity=s>=3?1:0;$('pend').style.opacity=s>=4?1:.16}
-  if(c.id=='nas'){$('nasA').style.opacity=s>=0?1:.15;$('nasB').style.opacity=s>=1?1:.15;$('sync').style.opacity=s>=2?1:0;$('snap').style.opacity=s>=3?1:0}
+  if(c.id=='nas'){$('nasA').style.opacity=s>=0?1:.15;$('nasB').style.opacity=s>=1?1:.15;$('sync').style.opacity=s>=2?1:0;$('nasC').style.opacity=s>=3?1:.15;$('warm').style.opacity=s>=3?1:0;$('snap').style.opacity=s>=4?1:0}
   if(c.id=='net')for(let k=0;k<4;k++)$('netart').classList.toggle('s'+k,s>=k);
   if(c.id=='compute')nodes.forEach((e,i)=>{e.classList.toggle('on',i<=s);e.classList.toggle('cur',i===s)});
  }
