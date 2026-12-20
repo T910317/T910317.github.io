@@ -47,13 +47,16 @@ header p{font-size:clamp(16px,2vw,20px);max-width:32em;margin:0 auto 28px;opacit
 .lbl{font:800 15px Archivo,"Noto Sans TC",sans-serif}
 .flow{stroke-dasharray:6 10;animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-32}}
-.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.node{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;opacity:.12;transform:scale(.9);transition:opacity .5s,transform .7s cubic-bezier(.2,1.4,.4,1),border-color .4s}
-.node.on{opacity:1;transform:none}
-.node.cur{border-color:var(--acc);box-shadow:0 0 0 3px #ff5a3655}
+.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden}
+.node{position:relative;background:#0e1738;color:#fff;padding:18px 16px;opacity:.15;transition:opacity .5s,box-shadow .4s}
+.node.on{opacity:1}
+.node.cur{box-shadow:inset 0 0 0 1px rgba(255,90,54,.7)}
+.node::before{content:"";position:absolute;left:-4px;top:-4px;width:9px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 0v10M0 5h10' stroke='%23ffffff' stroke-opacity='.28'/%3E%3C/svg%3E") center no-repeat}
+.node::after{content:"";position:absolute;right:12px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--ok);opacity:0;transition:opacity .3s}
+.node.cur::after{opacity:1}
 .node svg{width:100%;height:70px;display:block;margin-bottom:8px}
 .node b{font:800 16px Archivo,"Noto Sans TC",sans-serif;display:block}
-.node small{color:var(--mute);font-size:13px}
+.node small{color:rgba(255,255,255,.6);font-size:13px}
 .iso-wrap{height:min(78vh,640px);display:grid;place-items:center;perspective:1600px}
 .iso{position:relative;width:min(50%,200px);aspect-ratio:3/4;transform-style:preserve-3d}
 .ly{position:absolute;inset:0;border-radius:10px}
@@ -82,19 +85,43 @@ section h2{font:900 clamp(28px,4vw,40px)/1.1 "Noto Sans TC",sans-serif;margin:0 
 .links{display:flex;flex-wrap:wrap;gap:12px}
 .links a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 20px;text-decoration:none;font-weight:700}
 footer{background:var(--deep);color:var(--on);padding:28px 0;font-size:14px}
+
+/* Gemini 1: grain */
+body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.045}
+/* Gemini 2: hero dots, top light, corner crosses */
+header{position:relative;isolation:isolate;background:radial-gradient(ellipse 80% 48% at 50% -12%,rgba(31,79,214,.24),transparent 70%),var(--deep)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/28px 28px;-webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 45%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 72% 62% at 50% 45%,#000 30%,transparent 100%)}
+.frame{position:absolute;inset:76px 28px 28px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 0v10M0 5h10' stroke='%23ffffff' stroke-opacity='.28'/%3E%3C/svg%3E") left top no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 0v10M0 5h10' stroke='%23ffffff' stroke-opacity='.28'/%3E%3C/svg%3E") right top no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 0v10M0 5h10' stroke='%23ffffff' stroke-opacity='.28'/%3E%3C/svg%3E") left bottom no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 0v10M0 5h10' stroke='%23ffffff' stroke-opacity='.28'/%3E%3C/svg%3E") right bottom no-repeat}
+/* Gemini 3: U ruler */
+.ruler{position:absolute;left:6px;top:76px;bottom:28px;width:40px;background:repeating-linear-gradient(rgba(255,255,255,.14) 0 1px,transparent 1px 13px) 0 0/8px 100% no-repeat,repeating-linear-gradient(rgba(255,255,255,.2) 0 1px,transparent 1px 65px) 0 0/14px 100% no-repeat;pointer-events:none}
+.ruler i{position:absolute;left:18px;font:500 10px Archivo,sans-serif;font-variant-numeric:tabular-nums;color:#fff;opacity:.3;transform:translateY(-50%)}
+.ruler b{position:absolute;left:-1px;width:6px;height:6px;border-radius:50%;background:var(--ok);transition:top .6s cubic-bezier(.2,1.4,.4,1);top:-20px}
+/* Gemini 4: CAD dial */
+.iso-wrap{position:relative}
+.dial{position:absolute;left:50%;top:50%;width:min(96%,560px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.dial circle,.dial line{stroke:rgba(255,255,255,.08);fill:none;vector-effect:non-scaling-stroke}
+/* Gemini 5: band + graph paper + traces */
+.ch.light{background:linear-gradient(var(--bg),transparent 140px,transparent calc(100% - 140px),var(--bg)),linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
+.band{height:22px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 30%,transparent) 0 1px,transparent 1px 16px) 0 100%/100% 7px no-repeat,repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 40%,transparent) 0 1px,transparent 1px 160px) 0 100%/100% 14px no-repeat,linear-gradient(color-mix(in srgb,var(--ink) 25%,transparent),color-mix(in srgb,var(--ink) 25%,transparent)) 0 100%/100% 1px no-repeat}
+/* Gemini 7: tail lines + warm light */
+.tail{position:relative;isolation:isolate;background:radial-gradient(circle at 85% 92%,rgba(255,90,54,.09),transparent 52%)}
+.tail>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.tail>svg path{fill:none;stroke:color-mix(in srgb,var(--ink) 9%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
+#rack .stage{padding-left:72px}
+@media(max-width:800px){.ruler{width:8px;left:2px}#rack .stage{padding-left:20px}.ruler i{display:none}.frame{inset:64px 12px 16px}}
 @media(max-width:800px){
  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:8px;padding-top:68px}
  .feat span{font-size:15px}.feat.old{display:none}.ch h2{margin-bottom:12px}
  .art,.iso-wrap{height:min(46vh,400px)}.iso{width:min(36%,140px)}
  .nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.node{padding:10px}.node svg{height:44px}
 }
-@media(prefers-reduced-motion:reduce){.flow,.hint i{animation:none}.feat,.node{transition:none}}
+@media(prefers-reduced-motion:reduce){.flow,.hint i{animation:none}.feat,.node,.ruler b{transition:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><b>LH317</b><a href="#rack">機櫃</a><a href="#explode">拆解</a><a href="#nas">NAS</a><a href="#compute">運算節點</a><a href="#exp">經歷</a><a href="#photos">照片</a><a href="#contact">聯絡</a></div></nav>
 
-<header><div class="wrap">
+<header><div class="frame"></div><div class="wrap">
   <h1>一間住在家裡的<br>小型資料中心。</h1>
   <p>我是 LH317。三台伺服器組成叢集、兩台 NAS 互相照應，再加上一排運算節點，平常讓好幾個 AI 在上面開會、互相審查。往下捲，一層一層看。</p>
   <a class="btn" href="#rack">開始參觀</a><a class="btn ghost" href="https://github.com/T910317">GitHub</a><a class="btn ghost" href="https://x.com/soumi_317">X</a>
@@ -102,13 +129,14 @@ footer{background:var(--deep);color:var(--on);padding:28px 0;font-size:14px}
 </div></header>
 
 <div class="ch" id="rack" data-steps="4">
- <div class="stage">
+ <div class="stage"><div class="ruler" aria-hidden="true"><b></b></div>
   <div>
    <p class="kicker">第一層・機櫃</p>
    <h2>三台伺服器，<br>一個叢集。</h2>
    <div class="feats"></div><div class="dots"></div>
   </div>
   <svg class="art" viewBox="0 0 480 600" aria-label="機櫃裡由上到下是 R740、R540、T140，三台用線連成叢集，R740 每晚備份到 R540">
+   <path d="M0 132H480M0 262H480M0 392H480" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 5"/>
    <rect x="60" y="20" width="300" height="560" rx="12" fill="#060b1f" stroke="#24325e" stroke-width="2"/>
    <path d="M78 40v520M342 40v520" stroke="#1a2650" stroke-width="3" stroke-dasharray="2 10"/>
    <g id="links" opacity="0" fill="none" stroke-width="3">
@@ -134,6 +162,7 @@ footer{background:var(--deep);color:var(--on);padding:28px 0;font-size:14px}
    <div class="feats"></div><div class="dots"></div>
   </div>
   <div class="iso-wrap" aria-label="R740 的爆炸圖：由下而上是主機板、硬碟、處理器與記憶體、顯示卡、上蓋，捲動時一層層分開並旋轉">
+   <svg class="dial" viewBox="0 0 800 800" aria-hidden="true"><line x1="0" y1="400" x2="800" y2="400"/><line x1="400" y1="0" x2="400" y2="800"/><circle cx="400" cy="400" r="250"/><circle cx="400" cy="400" r="160"/><g class="spin"><circle cx="400" cy="400" r="330" stroke-dasharray="2 10"/><circle cx="400" cy="400" r="370" stroke-dasharray="40 1122" stroke-dashoffset="20"/></g></svg>
    <div class="iso">
     <div class="ly base"></div>
     <div class="ly disk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -146,6 +175,7 @@ footer{background:var(--deep);color:var(--on);padding:28px 0;font-size:14px}
 </div>
 
 <div class="ch light" id="nas" data-steps="4">
+ <div class="band" aria-hidden="true"></div>
  <div class="stage">
   <div>
    <p class="kicker">第二層・儲存</p>
@@ -153,6 +183,7 @@ footer{background:var(--deep);color:var(--on);padding:28px 0;font-size:14px}
    <div class="feats"></div><div class="dots"></div>
   </div>
   <svg class="art" viewBox="0 0 520 520" aria-label="左邊 RS1226RP+，右邊 DS1821+，兩條方向相反的線代表雙向備份">
+   <g fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1.5"><path d="M0 250H20"/><path d="M120 330V420Q120 436 136 436H384Q400 436 400 420V350"/><path d="M500 255H520"/><path d="M220 290H250Q262 290 262 278V245Q262 233 274 233H300"/></g>
    <g id="nasA"><rect x="20" y="170" width="200" height="160" rx="14" fill="#1b2232"/>
     <text x="36" y="197" class="lbl" fill="#fff">RS1226RP+</text>
     <text x="36" y="215" font-size="12" fill="#fff" opacity=".65">資料庫・總站</text>
@@ -185,6 +216,7 @@ footer{background:var(--deep);color:var(--on);padding:28px 0;font-size:14px}
  </div>
 </div>
 
+<div class="tail"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 0C12 60 50 70 50 100"/><path d="M50 0V100"/><path d="M88 0C88 60 50 70 50 100"/></svg>
 <section id="exp"><div class="wrap">
   <h2>經歷</h2>
   <p class="lead">從裝第一台伺服器到讓 AI 們自己開會，一路踩過的坑。</p>
@@ -208,6 +240,7 @@ footer{background:var(--deep);color:var(--on);padding:28px 0;font-size:14px}
   <div class="links"><a href="https://github.com/T910317">GitHub</a><a href="https://x.com/soumi_317">X（@soumi_317）</a><a href="https://github.com/t910317/mem0-agent-board">圓桌開源專案</a></div>
 </div></section>
 
+</div>
 <footer><div class="wrap">© 2026 LH317 · 用 GitHub Pages 託管</div></footer>
 
 <script>
@@ -238,16 +271,18 @@ const FEATS={
   ["R740 裡的推論卡","兩張 T4、一張 A2000，跑語音辨識、語音合成和向量檢索這類小而多的活。"]]
 };
 const NODES=[["W680","13700K・192GB・72GB GPU"],["9950X3D","主力桌機"],["Mac Studio","M4 Max・128GB"],["Mac mini","M4"],["EPYC 7542","128GB・3080 Ti"],["推論卡","T4 ×2・A2000"]];
-const tower='<svg viewBox="0 0 120 70"><rect x="38" y="4" width="44" height="62" rx="6" fill="#2b3346"/><circle cx="60" cy="24" r="10" fill="none" stroke="#ff5a36" stroke-width="3"/><circle cx="60" cy="48" r="10" fill="none" stroke="#ff5a36" stroke-width="3"/></svg>';
+const tower='<svg viewBox="0 0 120 70"><rect x="38" y="4" width="44" height="62" rx="6" fill="#3a4766"/><circle cx="60" cy="24" r="10" fill="none" stroke="#ff5a36" stroke-width="3"/><circle cx="60" cy="48" r="10" fill="none" stroke="#ff5a36" stroke-width="3"/></svg>';
 const studio='<svg viewBox="0 0 120 70"><rect x="30" y="14" width="60" height="44" rx="10" fill="#c9cdd5"/><circle cx="60" cy="50" r="2.5" fill="#38e07b"/></svg>';
 const mini='<svg viewBox="0 0 120 70"><rect x="24" y="30" width="72" height="22" rx="10" fill="#c9cdd5"/><circle cx="60" cy="44" r="2.5" fill="#38e07b"/></svg>';
-const card='<svg viewBox="0 0 120 70"><rect x="10" y="20" width="100" height="30" rx="4" fill="#2b3346"/><rect x="18" y="27" width="60" height="16" rx="3" fill="#1f4fd6"/><path d="M84 26h18M84 34h18M84 42h18" stroke="#8a93a8" stroke-width="3"/></svg>';
+const card='<svg viewBox="0 0 120 70"><rect x="10" y="20" width="100" height="30" rx="4" fill="#3a4766"/><rect x="18" y="27" width="60" height="16" rx="3" fill="#1f4fd6"/><path d="M84 26h18M84 34h18M84 42h18" stroke="#8a93a8" stroke-width="3"/></svg>';
 const ICONS=[tower,tower,studio,mini,tower,card];
 document.querySelector('#compute .nodes').innerHTML=NODES.map((n,i)=>`<div class="node">${ICONS[i]}<b>${n[0]}</b><small>${n[1]}</small></div>`).join('');
 
 const SRV=[["PowerEdge R740","#e9ecf2",86],["PowerEdge R540","#e9ecf2",216],["PowerEdge T140","#9aa3b5",346]];
 document.getElementById('srv').innerHTML=SRV.map((s,i)=>`<g class="s" data-y="${s[2]}"><rect x="82" y="0" width="256" height="92" rx="6" fill="${s[1]}"/><rect x="82" y="0" width="256" height="10" rx="3" fill="#1f4fd6"/><g fill="#c3c8d2">${[0,1,2,3,4,5,6,7].map(k=>`<rect x="${100+k*22}" y="30" width="14" height="44" rx="2"/>`).join('')}</g><text x="96" y="25" class="lbl" fill="#15171c" font-size="13">${s[0]}</text><circle cx="316" cy="40" r="5" fill="#38e07b"/><circle cx="316" cy="58" r="5" fill="${i==1?'#ff5a36':'#38e07b'}"/></g>`).join('');
 
+const rl=document.querySelector('.ruler');for(let u=0;u<=40;u+=5){const t=document.createElement('i');t.textContent=String(42-u).padStart(2,'0')+'U';t.style.top=(u*13)+'px';rl.appendChild(t)}
+const rdot=rl.querySelector('b'),spin=document.querySelector('.dial .spin');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const chs=[...document.querySelectorAll('.ch')].map(el=>{
  const id=el.id,n=+el.dataset.steps,f=FEATS[id];
@@ -276,7 +311,7 @@ function update(){
   c.feats.forEach((e,i)=>{e.classList.toggle('on',i<=s);e.classList.toggle('past',i<s);e.classList.toggle('old',i<s-2)});
   c.dots.forEach((e,i)=>e.classList.toggle('on',i<=s));
   if(c.id=='explode')exStep=s;
-  if(c.id=='rack'){rackStep=s;$('links').style.opacity=s>=2?1:0;$('bak').style.opacity=s>=3?1:0}
+  if(c.id=='rack'){rackStep=s;rdot.style.top=s<0?'-20px':(['18%','40%','62%','80%'][s]);$('links').style.opacity=s>=2?1:0;$('bak').style.opacity=s>=3?1:0}
   if(c.id=='nas'){$('nasA').style.opacity=s>=0?1:.15;$('nasB').style.opacity=s>=1?1:.15;$('sync').style.opacity=s>=2?1:0;$('snap').style.opacity=s>=3?1:0}
   if(c.id=='compute')nodes.forEach((e,i)=>{e.classList.toggle('on',i<=s);e.classList.toggle('cur',i===s)});
  }
@@ -293,6 +328,7 @@ function tick(){
  const k=innerWidth<800?56:124;
  const lift=lys.map((l,i)=>Math.max(0,Math.min(1,es.f*5-(4-i))));
  let acc=0;const z=lift.map((v,i)=>{if(i)acc+=v;return i*8+acc*k});
+ spin.style.transform=`rotate(${reduce?0:(p*25).toFixed(2)}deg)`;spin.style.transformOrigin='400px 400px';
  iso.style.transform=`translateY(${(acc*k*.52).toFixed(1)}px) rotateX(60deg) rotateZ(${es.r.toFixed(2)}deg)`;
  lys.forEach((l,i)=>{l.style.transform=`translateZ(${z[i].toFixed(1)}px) rotateZ(${(lift[i]*(i%2?6:-6)).toFixed(2)}deg)`});}
  requestAnimationFrame(tick);
