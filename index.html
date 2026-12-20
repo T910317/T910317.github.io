@@ -116,7 +116,49 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 .s1 .n1,.s2 .n2,.s3 .n3,.s4 .n4,.s5 .n5{opacity:1}.s1 .n1x{opacity:0}
 .pk{fill:none;stroke-dasharray:0 26;stroke-linecap:round;animation:pk 1.2s linear infinite}.pk.rv{animation-direction:reverse}
 @keyframes pk{to{stroke-dashoffset:-26}}
-@media(prefers-reduced-motion:reduce){.flow,.hint i,.pk{animation:none}.feat,.node,.ruler b,.ng,.nx,.n1x,.nbar{transition:none}}
+/* 左欄：章節狀態列、規格讀數、軌道尺、章節號浮水印 */
+.col{--led:var(--ok);--hair:color-mix(in srgb,currentColor 13%,transparent)}
+.light .col{--led:var(--band)}
+.cb{display:flex;align-items:center;gap:10px;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.cb span{opacity:.42}
+.cb-t i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--led)}
+.cb-t{margin:0 0 6px}
+.cb-b,.wm,.tn,.ts{display:none}
+.trk{position:relative}
+.ro{display:flex;margin-top:12px;transition:opacity .3s}
+.ro div{padding:0 16px;border-left:1px solid var(--hair)}
+.ro div:first-child{padding-left:0;border-left:0}
+.ro small{display:block;font-size:10px;line-height:1.5;letter-spacing:.08em;opacity:.5;white-space:nowrap}
+.ro b{display:block;font:500 19px/1.3 Archivo,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ro u{text-decoration:none;font-size:11px;opacity:.55;margin-left:3px}
+@media(min-width:801px){
+ .col{position:relative;isolation:isolate;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:48px 0 56px}
+ .cb{position:absolute;left:20px;right:0}
+ .cb-t{top:12px;margin:0;padding-bottom:11px;border-bottom:1px solid var(--hair)}
+ .cb-b{display:flex;bottom:16px;gap:14px}
+ .cn{overflow:hidden;padding:2px 0}.cn b{display:inline-block;font-weight:500}
+ .pt{flex:1;height:2px;background:var(--hair)}
+ .pt i{display:block;height:100%;background:currentColor;opacity:.5;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+ .wm{display:block;position:absolute;z-index:-1;left:14px;top:62px;font:800 172px/.8 Archivo,sans-serif;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.085);pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(#000 30%,transparent 96%);mask-image:linear-gradient(#000 30%,transparent 96%)}
+ .light .wm{color:color-mix(in srgb,var(--ink) 4.5%,transparent);-webkit-text-stroke:0}
+ .trk{padding-left:20px}
+ .trk::before{content:"";position:absolute;left:2px;top:4px;bottom:-14px;width:1px;background:var(--hair)}
+ .feat{border-left:0;padding-left:0}
+ .tn{display:block;position:absolute;left:0;width:5px;height:5px;margin-top:-2px;border:1px solid color-mix(in srgb,currentColor 34%,transparent);background:var(--deep);transition:background .3s,opacity .3s}
+ .light .tn{background:var(--bg)}
+ .tn::after{content:"";position:absolute;left:7px;top:1px;width:6px;height:1px;background:var(--hair)}
+ .tn.done{background:color-mix(in srgb,currentColor 34%,transparent);border-color:transparent}
+ .tn.cur{opacity:0}
+ .ts{display:block;position:absolute;left:0;width:4px;border-radius:2px;background:var(--acc);transition:top .45s cubic-bezier(.2,.9,.3,1),height .45s cubic-bezier(.2,.9,.3,1),opacity .3s}
+ .ro{margin:30px 0 0 20px;min-height:46px}
+ .dots{display:none}
+}
+@media(min-width:801px) and (max-height:680px){.wm,.ro{display:none}}
+@media(max-width:800px){
+ .feats{position:relative}.feats::before{content:"";position:absolute;left:-6px;top:2px;bottom:2px;width:1px;background:var(--hair)}
+ .ro{display:none}
+}
+@media(prefers-reduced-motion:reduce){.flow,.hint i,.pk{animation:none}.feat,.node,.ruler b,.ng,.nx,.n1x,.nbar,.ts,.tn,.pt i,.ro{transition:none}}
 </style>
 </head>
 <body>
@@ -292,6 +334,45 @@ const FEATS={
   ["運算節點各自接上","工作站、Mac 和 DGX Spark 各接各的線上骨幹，搬大模型不用搶路。"],
   ["遠端管理口","每台伺服器都有獨立的遠端管理口，當機也能從遠端開機、看畫面救援。"]]
 };
+/* 左欄章節編號與英文代號（狀態列、浮水印共用） */
+const META={rack:['01','RACK'],explode:['01','R740XD TEARDOWN'],nas:['02','STORAGE'],compute:['03','COMPUTE'],net:['04','NETWORK']};
+/* 規格讀數：每一步 [標籤, 數值, 單位]。只放頁面文字裡已經寫出來的事實；某一步留空就沿用上一步 */
+const READ={
+ rack:[
+  [['硬碟槽',R740_BAYS,'槽'],['記憶體',256,'GB'],['推論卡',3,'張']],
+  [['硬碟槽',8,'槽'],['系統碟',2,'碟鏡像'],['網路','10 + 25','G']],
+  [['叢集',3,'台'],['平台','Proxmox','']],
+  [['每天',20,'份'],['每週留',3,'個月'],['每月留',1,'年']],
+  [['即將上架',3,'台'],['機身',2,'U'],['記憶體','64–128','GB']]],
+ explode:[
+  [['機身',2,'U'],['電源',2,'組']],
+  [['Tesla T4',2,'張'],['RTX A2000',1,'張']],
+  [['處理器',2,'路'],['記憶體插槽',24,'條'],['記憶體',256,'GB ECC']],
+  [['風扇',6,'顆'],['電源',2,'組']],
+  [['硬碟槽',R740_BAYS,'槽'],['規格','2.5','吋']],
+  [['拆解',6,'層'],['機身',2,'U'],['硬碟槽',R740_BAYS,'槽']]],
+ nas:[
+  [['硬碟','4 × 20','TB'],['SSD 快取','2 × 800','GB'],['聚合網路',20,'G']],
+  [['硬碟槽',8,'槽'],['NAS',3,'台']],
+  [['照片副本',2,'份'],['NAS',3,'台']],
+  [['硬碟槽',5,'槽'],['只收',2,'類備份']],
+  [['檔案系統','Btrfs',''],['NAS',3,'台']]],
+ compute:[
+  [['記憶體',192,'GB ECC'],['顯存',72,'GB'],['處理器','13700K','']],
+  [['處理器','9950X3D',''],['角色','主力桌機','']],
+  [['晶片','M4 Max',''],['統一記憶體',128,'GB']],
+  [['晶片','M4',''],['角色','常駐服務','']],
+  [['記憶體',128,'GB'],['顯示卡','3080 Ti',''],['用途','ComfyUI','']],
+  [['Tesla T4',2,'張'],['RTX A2000',1,'張']],
+  [['數量',2,'台'],['統一記憶體',128,'GB ×2'],['SSD',1,'TB ×2']]],
+ net:[
+  [['骨幹',10,'G'],['專線',25,'G']],
+  [['NAS 聚合',20,'G'],['線路',2,'條']],
+  [['專網',25,'G'],['線路',2,'條']],
+  [['直連',2,'組'],['主力↔備份',25,'G'],['DGX 互連','ConnectX-7','']],
+  [['骨幹',10,'G'],['專線',25,'G']],
+  null]
+};
 const NODES=[["W680","13700K・192GB・72GB GPU"],["9950X3D","主力桌機"],["Mac Studio","M4 Max・128GB"],["Mac mini","M4"],["EPYC 7542","128GB・3080 Ti"],["推論卡","T4 ×2・A2000"],["DGX Spark ×2","GB10・128GB ×2・ConnectX-7 直連"]];
 /* 運算節點圖示：等角立體。x 軸往右下、y 軸往左下、z 往上；頂面最亮，左面次之，右面最暗 */
 const HL='stroke="#fff" stroke-opacity=".3" stroke-width=".6" stroke-linejoin="round"';
@@ -464,8 +545,31 @@ const chs=[...document.querySelectorAll('.ch')].map(el=>{
  el.style.height=(n+1)*100+'vh';
  el.querySelector('.feats').innerHTML=f.map(x=>`<div class="feat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  el.querySelector('.dots').innerHTML=f.map(()=>'<i></i>').join('');
- return {el,id,n,step:-2,feats:el.querySelectorAll('.feat'),dots:el.querySelectorAll('.dots i')};
+ /* 左欄設計元素：上下狀態列、浮水印、軌道尺、讀數列（純裝飾，aria-hidden） */
+ const fe=el.querySelector('.feats'),col=fe.parentElement,[no,nm]=META[id];
+ const mk=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.setAttribute('aria-hidden','true');d.innerHTML=html;return d};
+ const trk=document.createElement('div');trk.className='trk';
+ col.classList.add('col');col.insertBefore(trk,col.firstChild);
+ trk.append(col.querySelector('.kicker'),col.querySelector('h2'),fe);
+ trk.insertAdjacentHTML('beforeend',f.map(()=>'<i class="tn" aria-hidden="true"></i>').join('')+'<b class="ts" aria-hidden="true"></b>');
+ const ro=mk('ro','');trk.after(ro);
+ const wm=mk('wm',no);
+ col.prepend(mk('cb cb-t',`<i></i><span>CH.${no} // ${nm}</span>`),wm);
+ const bot=mk('cb cb-b',`<span class="cn"><b>00</b> / ${String(n).padStart(2,'0')}</span><div class="pt"><i></i></div><span class="nx">SCROLL ↓</span>`);col.append(bot);
+ const c={el,id,n,step:-2,feats:el.querySelectorAll('.feat'),dots:el.querySelectorAll('.dots i'),ro,wm,rk:-1,
+  tn:trk.querySelectorAll('.tn'),ts:trk.querySelector('.ts'),cn:bot.querySelector('.cn b'),fill:bot.querySelector('.pt i'),nx:bot.querySelector('.nx')};
+ if(window.ResizeObserver)new ResizeObserver(()=>place(c)).observe(fe);
+ return c;
 });
+/* 軌道尺：節點對齊每個特點第一行，橘色滑塊貼著目前這一項 */
+function place(c){
+ const s=c.step;
+ c.feats.forEach((e,i)=>{const t=c.tn[i];t.style.top=(e.offsetTop+13)+'px';t.classList.toggle('done',i<s);t.classList.toggle('cur',i===s)});
+ const a=c.feats[s];
+ if(a){c.ts.style.top=(a.offsetTop+3)+'px';c.ts.style.height=Math.max(0,a.offsetHeight-6)+'px';c.ts.style.opacity=1}
+ else{c.ts.style.height='0px';c.ts.style.opacity=0}
+}
+const slide=(e,dy,ms)=>{if(!reduce&&e.animate)e.animate([{transform:`translateY(${dy}px)`,opacity:0},{transform:'none',opacity:1}],{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'})};
 const off=i=>-700-i*160;
 const springs=[...document.querySelectorAll('#srv .s')].map((g,i)=>({g,home:+g.dataset.y,x:off(i),v:0}));
 /* 前面板：平常裝著（0），捲到那一台時彈開（1），換下一台時扣回去 */
@@ -578,8 +682,15 @@ function update(){
   const r=c.el.getBoundingClientRect();
   const p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
   const s=r.top>vh*.4?-1:Math.min(c.n-1,Math.floor(p*c.n));
+  if(!reduce)c.wm.style.transform=`translateY(${(-p*22).toFixed(1)}px)`;
   if(s===c.step)continue;
+  const fwd=s>c.step;
   c.step=s;
+  {const t=String(s+1).padStart(2,'0');if(c.cn.textContent!==t){c.cn.textContent=t;slide(c.cn,fwd?9:-9,320)}
+   c.fill.style.transform=`scaleX(${(s+1)/c.n})`;c.nx.textContent=s>=c.n-1?'NEXT →':'SCROLL ↓';
+   let k=Math.max(0,s);while(k>0&&!READ[c.id][k])k--;
+   if(k!==c.rk){c.rk=k;c.ro.innerHTML=READ[c.id][k].map(x=>`<div><small>${x[0]}</small><b>${x[1]}${x[2]?`<u>${x[2]}</u>`:''}</b></div>`).join('');if(s>=0)[...c.ro.children].forEach(d=>slide(d,fwd?8:-8,360))}
+   c.ro.style.opacity=s<0?0:1;place(c)}
   c.feats.forEach((e,i)=>{e.classList.toggle('on',i<=s);e.classList.toggle('past',i<s);e.classList.toggle('old',i<s-2)});
   c.dots.forEach((e,i)=>e.classList.toggle('on',i<=s));
   if(c.id=='explode')exStep=s;
