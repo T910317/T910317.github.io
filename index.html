@@ -177,7 +177,7 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>LH317</b><a href="#rack">機櫃</a><a href="#explode">拆解</a><a href="#nas">NAS</a><a href="#compute">運算節點</a><a href="#net">網路</a><a href="#exp">經歷</a><a href="#photos">照片</a><a href="#contact">聯絡</a></div></nav>
+<nav><div class="wrap"><b>LH317</b><a href="#rack">機櫃</a><a href="#explode">拆解</a><a href="#nas">NAS</a><a href="#compute">運算節點</a><a href="#net">網路</a><a href="#exp">經歷</a><a href="#photos" hidden>照片</a><a href="#contact">聯絡</a></div></nav>
 
 <header><div class="frame"></div><div class="wrap">
   <h1>一間住在家裡的<br>小型資料中心。</h1>
@@ -292,8 +292,8 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
     <li><time>2026.10</time><h3>多 AI 協作系統「圓桌」開源</h3><p>讓 Claude、Codex、Gemini 等 AI 透過共用記憶互相傳話、交叉審查。10 月發布 1.0，11 月更新到 2.2，公開在 GitHub。</p></li>
     <li><time>2026.10</time><h3>新總站進駐，每晚自動備份上線</h3><p>RS1226RP+ 接手當總站；主力機每晚自動備份到備份機，留存分成日、週、月、年四層。</p></li>
     <li><time>2026 年中</time><h3>機櫃正式上線</h3><p>伺服器搬進機櫃，從一堆機器變成一間小機房。</p></li>
-    <li><time>2025 左右</time><h3>開始買伺服器</h3><p>第一批伺服器進門，家裡開始有機器 24 小時不關機。第一個發現的不是我，是電費單。</p></li>
-    <li><time>2023.12</time><h3>R430 硬轉兩顆 2.5 吋</h3>
+    <li><time>2025 左右</time><h3>現在機櫃裡這批伺服器進門</h3><p>伺服器一台台搬進來，24 小時不關機。第一個發現的不是我，是電費單。</p></li>
+    <li><time>2023.12</time><h3>第一台伺服器：R430，硬轉兩顆 2.5 吋</h3>
      <div class="say"><p><b>DELL</b>建議依照原廠手冊來添加儲存裝置</p><p class="me">我不接受你的建議</p></div>
      <p>這台是 3.5 吋硬碟的版本，我拿光碟機轉接線，硬轉兩個 2.5 吋出來，塞進兩顆 Intel 240GB SSD。開機一看，還真的抓得到。</p>
      <div class="shots"><figure><img src="img/r430-ssd.webp" width="1000" height="751" loading="lazy" decoding="async" alt="掀開上蓋的 R430，兩顆 2.5 吋 Intel SSD 直接躺在機箱裡，用轉接線接上電源和訊號"><figcaption>不在原廠手冊裡的擺法</figcaption></figure><figure><img src="img/r430-boot.webp" width="800" height="600" loading="lazy" decoding="async" alt="R430 的開機畫面，Port I 和 Port J 各抓到一顆 Intel SSD"><figcaption>Port I、Port J：兩顆都在</figcaption></figure></div></li>
@@ -303,7 +303,8 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
   </ol>
 </div></section>
 
-<section id="photos"><div class="wrap">
+<!-- 還沒有照片，先收起來；放上照片後，把這裡和上面選單的 hidden 拿掉 -->
+<section id="photos" hidden><div class="wrap">
   <h2>照片</h2>
   <p class="lead">機櫃、走線、開箱，或任何你想放的。</p>
   <div class="photos"><div class="ph">照片 1<br>機櫃正面</div><div class="ph">照片 2<br>走線</div><div class="ph">照片 3<br>桌面</div><div class="ph">照片 4<br>開箱</div></div>
