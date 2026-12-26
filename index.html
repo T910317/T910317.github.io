@@ -47,18 +47,25 @@ header p{font-size:clamp(16px,2vw,20px);max-width:32em;margin:0 auto 28px;opacit
 .lbl{font:800 15px Archivo,"Noto Sans TC",sans-serif}
 .flow{stroke-dasharray:6 10;animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-32}}
-.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden}
-.node{position:relative;background:#0e1738;color:#fff;padding:18px 16px;opacity:.15;transition:opacity .5s,box-shadow .4s}
-.node.on{opacity:1}
-.node.cur{box-shadow:inset 0 0 0 1px rgba(255,90,54,.7)}
-.node::before{content:"";position:absolute;left:-4px;top:-4px;width:9px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 0v10M0 5h10' stroke='%23ffffff' stroke-opacity='.28'/%3E%3C/svg%3E") center no-repeat}
-.node::after{content:"";position:absolute;right:12px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--ok);opacity:0;transition:opacity .3s}
-.node.cur::after{opacity:1}
-.node svg{width:100%;height:100px;display:block;margin-bottom:8px}
-.node b{font:800 16px Archivo,"Noto Sans TC",sans-serif;display:block}
-.node small{color:rgba(255,255,255,.6);font-size:13px}
-.node.wide{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-top:12px;padding-bottom:12px}
-.node.wide svg{flex:none;width:176px;height:112px;margin:0}.node.wide b{font-size:19px}.node.wide small{display:block;font-size:14px;margin-top:2px}
+.xvw{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:0;max-height:calc(100vh - 84px)}
+.nodes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:12px;overflow:hidden;flex:none}
+.node{position:relative;appearance:none;border:0;margin:0;font:inherit;cursor:pointer;background:#0e1738;color:#fff;padding:8px 4px 7px;text-align:center}
+.node svg{width:100%;height:42px;display:block;margin-bottom:4px;opacity:.35;transition:opacity .4s}
+.node b{font:700 12px/1.3 Archivo,"Noto Sans TC",sans-serif;display:block;white-space:nowrap;color:rgba(255,255,255,.62);transition:color .4s}
+.node.on svg{opacity:.7}.node:hover svg,.node.cur svg{opacity:1}.node.cur b{color:#fff}
+.node::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.node.cur::after{transform:none}
+.node:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.xv{position:relative;flex:0 1 min(68vh,570px);min-height:0}
+.xv>svg{position:absolute;inset:0;width:100%;height:100%;display:none;overflow:visible}
+.xv>svg.cur{display:block;animation:xin .55s cubic-bezier(.2,1.3,.4,1)}
+@keyframes xin{from{opacity:0;transform:rotate(-7deg) scale(.86)}}
+.xl path{fill:none;stroke:#a9b8ee;stroke-opacity:.6;stroke-width:1}
+.xl circle{fill:#fff;stroke:#0b1330;stroke-width:1}
+.xl text{font:800 var(--fs,15px) Archivo,"Noto Sans TC",sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1330;stroke-width:4px;stroke-linejoin:round}
+.xl .sb{font-weight:500;font-size:12px;fill:#a9b4d6}
+.xl .hi path{stroke:var(--acc);stroke-opacity:1}.xl .hi circle{fill:var(--acc)}
+@media(max-height:560px){.node b{display:none}.node{padding:5px 2px}.node svg{height:26px;margin:0}.xvw{gap:4px}}
 .iso-wrap{height:min(78vh,640px);perspective:1600px}
 .iso{position:absolute;left:50%;top:50%;width:300px;height:460px;margin:-230px 0 0 -150px;transform-style:preserve-3d}
 .ly{position:absolute;inset:0;transform-style:preserve-3d}
@@ -106,8 +113,8 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:8px;padding-top:68px}
  .feat span{font-size:15px}.feat.old{display:none}.ch h2{margin-bottom:12px}
  .art,.iso-wrap{height:min(46vh,400px)}
- .nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.node{padding:8px 10px}.node svg{height:38px;margin-bottom:2px}.node b{font-size:15px;line-height:1.35}.node small{display:block;font-size:12px;line-height:1.35}
- .node.wide{padding:4px 10px;gap:2px}.node.wide svg{width:92px;height:62px}.node.wide b{font-size:15px}.node.wide small{font-size:12px;margin:0}
+ .node b,#compute .dots{display:none}.node{padding:7px 2px}.node svg{height:34px;margin:0}
+ .xvw{justify-content:flex-start;gap:4px}.xv{flex:0 1 min(48vh,400px);margin:0 -10px}
 }
 /* 網路章節 */
 .ng{opacity:.15;transition:opacity .6s}.s0 .ng{opacity:1}
@@ -116,7 +123,49 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 .s1 .n1,.s2 .n2,.s3 .n3,.s4 .n4,.s5 .n5{opacity:1}.s1 .n1x{opacity:0}
 .pk{fill:none;stroke-dasharray:0 26;stroke-linecap:round;animation:pk 1.2s linear infinite}.pk.rv{animation-direction:reverse}
 @keyframes pk{to{stroke-dashoffset:-26}}
-@media(prefers-reduced-motion:reduce){.flow,.hint i,.pk{animation:none}.feat,.node,.ruler b,.ng,.nx,.n1x,.nbar{transition:none}}
+/* 左欄：章節狀態列、規格讀數、軌道尺、章節號浮水印 */
+.col{--led:var(--ok);--hair:color-mix(in srgb,currentColor 13%,transparent)}
+.light .col{--led:var(--band)}
+.cb{display:flex;align-items:center;gap:10px;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.cb span{opacity:.42}
+.cb-t i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--led)}
+.cb-t{margin:0 0 6px}
+.cb-b,.wm,.tn,.ts{display:none}
+.trk{position:relative}
+.ro{display:flex;margin-top:12px;transition:opacity .3s}
+.ro div{padding:0 16px;border-left:1px solid var(--hair)}
+.ro div:first-child{padding-left:0;border-left:0}
+.ro small{display:block;font-size:10px;line-height:1.5;letter-spacing:.08em;opacity:.5;white-space:nowrap}
+.ro b{display:block;font:500 19px/1.3 Archivo,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ro u{text-decoration:none;font-size:11px;opacity:.55;margin-left:3px}
+@media(min-width:801px){
+ .col{position:relative;isolation:isolate;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:48px 0 56px}
+ .cb{position:absolute;left:20px;right:0}
+ .cb-t{top:12px;margin:0;padding-bottom:11px;border-bottom:1px solid var(--hair)}
+ .cb-b{display:flex;bottom:16px;gap:14px}
+ .cn{overflow:hidden;padding:2px 0}.cn b{display:inline-block;font-weight:500}
+ .pt{flex:1;height:2px;background:var(--hair)}
+ .pt i{display:block;height:100%;background:currentColor;opacity:.5;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+ .wm{display:block;position:absolute;z-index:-1;left:14px;top:62px;font:800 172px/.8 Archivo,sans-serif;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.085);pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(#000 30%,transparent 96%);mask-image:linear-gradient(#000 30%,transparent 96%)}
+ .light .wm{color:color-mix(in srgb,var(--ink) 4.5%,transparent);-webkit-text-stroke:0}
+ .trk{padding-left:20px}
+ .trk::before{content:"";position:absolute;left:2px;top:4px;bottom:-14px;width:1px;background:var(--hair)}
+ .feat{border-left:0;padding-left:0}
+ .tn{display:block;position:absolute;left:0;width:5px;height:5px;margin-top:-2px;border:1px solid color-mix(in srgb,currentColor 34%,transparent);background:var(--deep);transition:background .3s,opacity .3s}
+ .light .tn{background:var(--bg)}
+ .tn::after{content:"";position:absolute;left:7px;top:1px;width:6px;height:1px;background:var(--hair)}
+ .tn.done{background:color-mix(in srgb,currentColor 34%,transparent);border-color:transparent}
+ .tn.cur{opacity:0}
+ .ts{display:block;position:absolute;left:0;width:4px;border-radius:2px;background:var(--acc);transition:top .45s cubic-bezier(.2,.9,.3,1),height .45s cubic-bezier(.2,.9,.3,1),opacity .3s}
+ .ro{margin:30px 0 0 20px;min-height:46px}
+ .dots{display:none}
+}
+@media(min-width:801px) and (max-height:680px){.wm,.ro{display:none}}
+@media(max-width:800px){
+ .feats{position:relative}.feats::before{content:"";position:absolute;left:-6px;top:2px;bottom:2px;width:1px;background:var(--hair)}
+ .ro{display:none}
+}
+@media(prefers-reduced-motion:reduce){.flow,.hint i,.pk{animation:none}.feat,.node,.ruler b,.ng,.nx,.n1x,.nbar,.ts,.tn,.pt i,.ro{transition:none}}
 </style>
 </head>
 <body>
@@ -209,7 +258,7 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
    <h2>每台機器，<br>各有各的專長。</h2>
    <div class="feats"></div><div class="dots"></div>
   </div>
-  <div class="nodes"></div>
+  <div class="xvw"><div class="nodes" role="group" aria-label="跳到某一台"></div><div class="xv"></div></div>
  </div>
 </div>
 
@@ -229,11 +278,16 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 <section id="exp"><div class="wrap">
   <h2>經歷</h2>
   <p class="lead">從裝第一台伺服器到讓 AI 們自己開會，一路踩過的坑。</p>
-  <span class="sample">示範內容，等你給真實經歷後替換</span>
   <ol class="tl">
-    <li><time>2026</time><h3>多 AI 協作系統「圓桌」</h3><p>讓 Claude、Codex、Gemini 等 AI 透過共用記憶互相傳話、交叉審查，公開版開源在 GitHub。</p></li>
-    <li><time>2026</time><h3>三台伺服器組成 Proxmox 叢集</h3><p>統一版本、每晚自動備份，備份留存分成日、週、月、年四層。</p></li>
-    <li><time>更早</time><h3>第一台自組伺服器</h3><p>從一台舊電腦裝 Linux 開始，愛上「自己的服務自己養」。</p></li>
+    <li><time>2026.12</time><h3>DGX Spark ×2 進機櫃</h3><p>兩台 GB10 小主機用高速線直接對接成一組，在家裡本地跑大型語言模型。</p></li>
+    <li><time>2026.12</time><h3>三台伺服器組成 Proxmox 叢集</h3><p>R740xd、R540、T140 統一版本後組成叢集，一台倒了，其他台能接手。</p></li>
+    <li><time>2026.10</time><h3>多 AI 協作系統「圓桌」開源</h3><p>讓 Claude、Codex、Gemini 等 AI 透過共用記憶互相傳話、交叉審查。10 月發布 1.0，11 月更新到 2.2，公開在 GitHub。</p></li>
+    <li><time>2026.10</time><h3>新總站進駐，每晚自動備份上線</h3><p>RS1226RP+ 接手當總站；主力機每晚自動備份到備份機，留存分成日、週、月、年四層。</p></li>
+    <li><time>2026 年中</time><h3>機櫃正式上線</h3><p>伺服器搬進機櫃，從一堆機器變成一間小機房。</p></li>
+    <li><time>2025 左右</time><h3>開始買伺服器</h3><p>第一批伺服器進門，家裡開始有機器 24 小時不關機。第一個發現的不是我，是電費單。</p></li>
+    <li><time>更早</time><h3>群暉 NAS 從五槽換到八槽</h3><p>先是 DS1019+，再來 DS1821+，家裡的照片和資料終於有了固定的家。</p></li>
+    <li><time>更早</time><h3>舊電腦再利用</h3><p>i7-6700 舊桌機改裝成八顆硬碟的儲存機，i5-7500 小主機接手常駐的 Windows 服務。</p></li>
+    <li><time>起點</time><h3>第一次碰 AI：Stable Diffusion</h3><p>自己練 LoRA、Hypernetwork、Embedding，在調學習率的過程裡，摸懂了梯度下降和過擬合。</p></li>
   </ol>
 </div></section>
 
@@ -278,10 +332,10 @@ const FEATS={
   ["快照與版本","Btrfs 快照加上多版本保留，就算誤刪或中了勒索病毒，也能倒帶回昨天。"]],
  compute:[
   ["W680 工作站","i7-13700K 配 192GB ECC 記憶體，接 72GB 顯存的 RTX PRO 5000，跑大模型和長時間任務。"],
-  ["Ryzen 9 9950X3D","每天坐在前面操作的主力桌機，也是指揮所有機器的入口。"],
-  ["Mac Studio M4 Max","128GB 統一記憶體，本地跑中大型語言模型很順。"],
-  ["Mac mini M4","安靜省電，接手各種常駐服務的新家。"],
-  ["EPYC 7542 工作站","128GB 記憶體配 3080 Ti，專門跑 ComfyUI 生圖。"],
+  ["Ryzen 9 9950X3D","每天坐在前面操作的主力桌機，也是指揮所有機器的入口。直立小機殼裡塞了 96GB 記憶體、RTX 5080，和一套三風扇的水冷。"],
+  ["Mac Studio M4 Max","128GB 統一記憶體，本地跑中大型語言模型很順。拆開來，肚子一大半都是散熱。"],
+  ["Mac mini M4","安靜省電，接手各種常駐服務的新家。Apple 是從底部組裝的，所以要翻過來才拆得開。"],
+  ["EPYC 7542 工作站","32 核處理器插滿八條、128GB 記憶體。3080 Ti 專門跑 ComfyUI 生圖；旁邊那張 T40 原本沒有風扇，尾端那顆是自己改裝上去的。"],
   ["R740xd 裡的推論卡","兩張 T4、一張 A2000，跑語音辨識、語音合成和向量檢索這類小而多的活。"],
   ["DGX Spark ×2","兩台巴掌大的 GB10 小主機，各有 128GB 統一記憶體和 1TB SSD。用 ConnectX-7 直接對接成一組，待在機櫃裡本地跑大型語言模型。"]],
  net:[
@@ -292,7 +346,46 @@ const FEATS={
   ["運算節點各自接上","工作站、Mac 和 DGX Spark 各接各的線上骨幹，搬大模型不用搶路。"],
   ["遠端管理口","每台伺服器都有獨立的遠端管理口，當機也能從遠端開機、看畫面救援。"]]
 };
-const NODES=[["W680","13700K・192GB・72GB GPU"],["9950X3D","主力桌機"],["Mac Studio","M4 Max・128GB"],["Mac mini","M4"],["EPYC 7542","128GB・3080 Ti"],["推論卡","T4 ×2・A2000"],["DGX Spark ×2","GB10・128GB ×2・ConnectX-7 直連"]];
+/* 左欄章節編號與英文代號（狀態列、浮水印共用） */
+const META={rack:['01','RACK'],explode:['01','R740XD TEARDOWN'],nas:['02','STORAGE'],compute:['03','COMPUTE'],net:['04','NETWORK']};
+/* 規格讀數：每一步 [標籤, 數值, 單位]。只放頁面文字裡已經寫出來的事實；某一步留空就沿用上一步 */
+const READ={
+ rack:[
+  [['硬碟槽',R740_BAYS,'槽'],['記憶體',256,'GB'],['推論卡',3,'張']],
+  [['硬碟槽',8,'槽'],['系統碟',2,'碟鏡像'],['網路','10 + 25','G']],
+  [['叢集',3,'台'],['平台','Proxmox','']],
+  [['每天',20,'份'],['每週留',3,'個月'],['每月留',1,'年']],
+  [['即將上架',3,'台'],['機身',2,'U'],['記憶體','64–128','GB']]],
+ explode:[
+  [['機身',2,'U'],['電源',2,'組']],
+  [['Tesla T4',2,'張'],['RTX A2000',1,'張']],
+  [['處理器',2,'路'],['記憶體插槽',24,'條'],['記憶體',256,'GB ECC']],
+  [['風扇',6,'顆'],['電源',2,'組']],
+  [['硬碟槽',R740_BAYS,'槽'],['規格','2.5','吋']],
+  [['拆解',6,'層'],['機身',2,'U'],['硬碟槽',R740_BAYS,'槽']]],
+ nas:[
+  [['硬碟','4 × 20','TB'],['SSD 快取','2 × 800','GB'],['聚合網路',20,'G']],
+  [['硬碟槽',8,'槽'],['NAS',3,'台']],
+  [['照片副本',2,'份'],['NAS',3,'台']],
+  [['硬碟槽',5,'槽'],['只收',2,'類備份']],
+  [['檔案系統','Btrfs',''],['NAS',3,'台']]],
+ compute:[
+  [['記憶體',192,'GB ECC'],['顯存',72,'GB'],['處理器','13700K','']],
+  [['處理器','9950X3D',''],['記憶體',96,'GB'],['顯示卡','RTX 5080','']],
+  [['晶片','M4 Max',''],['統一記憶體',128,'GB']],
+  [['晶片','M4',''],['統一記憶體',32,'GB']],
+  [['記憶體','8 × 16','GB'],['顯示卡','3080 Ti',''],['推論卡','T40','24GB']],
+  [['Tesla T4',2,'張'],['RTX A2000',1,'張']],
+  [['數量',2,'台'],['統一記憶體',128,'GB ×2'],['SSD',1,'TB ×2']]],
+ net:[
+  [['骨幹',10,'G'],['專線',25,'G']],
+  [['NAS 聚合',20,'G'],['線路',2,'條']],
+  [['專網',25,'G'],['線路',2,'條']],
+  [['直連',2,'組'],['主力↔備份',25,'G'],['DGX 互連','ConnectX-7','']],
+  [['骨幹',10,'G'],['專線',25,'G']],
+  null]
+};
+const NODES=["W680","9950X3D","Studio","mini","EPYC","推論卡","Spark"];
 /* 運算節點圖示：等角立體。x 軸往右下、y 軸往左下、z 往上；頂面最亮，左面次之，右面最暗 */
 const HL='stroke="#fff" stroke-opacity=".3" stroke-width=".6" stroke-linejoin="round"';
 const f2=n=>+n.toFixed(2);
@@ -350,7 +443,7 @@ const sparkCable=(x,y,col,w=1.8)=>`<path d="M${f2(x+81.65)} ${y+40}C${x+93} ${y+
 const sparks=spark(60,74)+spark(60,58);
 const duo=ico(sparks+sparkCable(0,0,'#ff5a36')+`<circle cx="81.65" cy="40" r="1.7" fill="#e4e8ef"/><circle cx="81.65" cy="56" r="1.7" fill="#e4e8ef"/>`);
 const ICONS=[towerA,towerB,studio,mini,towerC,card,duo];
-document.querySelector('#compute .nodes').innerHTML=NODES.map((n,i)=>`<div class="node${i==6?' wide':''}">${ICONS[i].replace("<svg ",`<svg role="img" aria-label="${n[0]}" `)}<div><b>${n[0]}</b><small>${n[1]}</small></div></div>`).join('');
+document.querySelector('#compute .nodes').innerHTML=NODES.map((n,i)=>`<button type="button" class="node" aria-label="${n}">${ICONS[i].replace('<svg ','<svg aria-hidden="true" ')}<b>${n}</b></button>`).join('');
 
 /* 網路示意（刻意抽象：只畫「誰接在骨幹上、線多粗」，不放任何位址、分段、設備型號）。
    中間一條橫的骨幹；上面掛機櫃叢集與 NAS，下面掛運算節點。線的粗細代表速度，小圓點是流動的封包。 */
@@ -464,8 +557,31 @@ const chs=[...document.querySelectorAll('.ch')].map(el=>{
  el.style.height=(n+1)*100+'vh';
  el.querySelector('.feats').innerHTML=f.map(x=>`<div class="feat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  el.querySelector('.dots').innerHTML=f.map(()=>'<i></i>').join('');
- return {el,id,n,step:-2,feats:el.querySelectorAll('.feat'),dots:el.querySelectorAll('.dots i')};
+ /* 左欄設計元素：上下狀態列、浮水印、軌道尺、讀數列（純裝飾，aria-hidden） */
+ const fe=el.querySelector('.feats'),col=fe.parentElement,[no,nm]=META[id];
+ const mk=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.setAttribute('aria-hidden','true');d.innerHTML=html;return d};
+ const trk=document.createElement('div');trk.className='trk';
+ col.classList.add('col');col.insertBefore(trk,col.firstChild);
+ trk.append(col.querySelector('.kicker'),col.querySelector('h2'),fe);
+ trk.insertAdjacentHTML('beforeend',f.map(()=>'<i class="tn" aria-hidden="true"></i>').join('')+'<b class="ts" aria-hidden="true"></b>');
+ const ro=mk('ro','');trk.after(ro);
+ const wm=mk('wm',no);
+ col.prepend(mk('cb cb-t',`<i></i><span>CH.${no} // ${nm}</span>`),wm);
+ const bot=mk('cb cb-b',`<span class="cn"><b>00</b> / ${String(n).padStart(2,'0')}</span><div class="pt"><i></i></div><span class="nx">SCROLL ↓</span>`);col.append(bot);
+ const c={el,id,n,step:-2,feats:el.querySelectorAll('.feat'),dots:el.querySelectorAll('.dots i'),ro,wm,rk:-1,
+  tn:trk.querySelectorAll('.tn'),ts:trk.querySelector('.ts'),cn:bot.querySelector('.cn b'),fill:bot.querySelector('.pt i'),nx:bot.querySelector('.nx')};
+ if(window.ResizeObserver)new ResizeObserver(()=>place(c)).observe(fe);
+ return c;
 });
+/* 軌道尺：節點對齊每個特點第一行，橘色滑塊貼著目前這一項 */
+function place(c){
+ const s=c.step;
+ c.feats.forEach((e,i)=>{const t=c.tn[i];t.style.top=(e.offsetTop+13)+'px';t.classList.toggle('done',i<s);t.classList.toggle('cur',i===s)});
+ const a=c.feats[s];
+ if(a){c.ts.style.top=(a.offsetTop+3)+'px';c.ts.style.height=Math.max(0,a.offsetHeight-6)+'px';c.ts.style.opacity=1}
+ else{c.ts.style.height='0px';c.ts.style.opacity=0}
+}
+const slide=(e,dy,ms)=>{if(!reduce&&e.animate)e.animate([{transform:`translateY(${dy}px)`,opacity:0},{transform:'none',opacity:1}],{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'})};
 const off=i=>-700-i*160;
 const springs=[...document.querySelectorAll('#srv .s')].map((g,i)=>({g,home:+g.dataset.y,x:off(i),v:0}));
 /* 前面板：平常裝著（0），捲到那一台時彈開（1），換下一台時扣回去 */
@@ -568,7 +684,219 @@ fit();
   <path d="${seq(4,i=>`M40 ${372+i*18}H260`)}" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><circle cx="12" cy="12" r="2.6" fill="#59627c"/><circle cx="288" cy="12" r="2.6" fill="#59627c"/><circle cx="12" cy="448" r="2.6" fill="#59627c"/><circle cx="288" cy="448" r="2.6" fill="#59627c"/>`));
 }
 
+let coOn=false,xvStep,xvShow;
+{
+/* 運算節點爆炸圖：捲到哪台，哪台就拆開。
+   座標是等角立體：x 往右下、y 往左下、z 往上。每個零件直接畫在「拆開後」的位置，v 是它從裝好到拆開走的方向，
+   捲動時從裝好的位置彈出來。Mac 的層次照 Apple 維修手冊的 Exploded View，DGX Spark 照 NVIDIA 版的公開拆機照（手上這兩台是別家做的，內部排法可能略有出入），圖形全部自己畫。
+   型號查得到的才標；機殼外型與兩台工作站的散熱器沒有紀錄，畫的是通用樣子。 */
+const rep=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+const Rc=(x,y,w,h,f,a='')=>`<rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" fill="${f}" ${a}/>`;
+const Ci=(x,y,r,f,a='')=>`<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="${f}" ${a}/>`;
+const Ln=(d,c,w=1,a='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${a}/>`;
+const Tx=(x,y,s,t,f='#fff',a='')=>`<text x="${x}" y="${y}" font-family="Archivo,sans-serif" font-weight="800" font-size="${s}" fill="${f}" ${a}>${t}</text>`;
+const MID='text-anchor="middle"';
+const P3=(x,y,z)=>[.866*(x-y),.5*(x+y)-z];
+const bx=(x,y,z,w,d,h,c,a)=>ibox(.866*(x+w-y-d),.5*(x+w+y+d)-z,w,d,h,c,a);
+const onTop=(x,y,z,b)=>{const [X,Y]=P3(x,y,z);return `<g transform="matrix(.866 .5 -.866 .5 ${f2(X)} ${f2(Y)})">${b}</g>`};
+const K={steel:['#4b5a90','#26315d','#1b2448'],black:['#3a4157','#1c2130','#141824'],dark:['#2a3150','#161c33','#0f1426'],alu:['#e3e7ef','#aab2c5','#838ca5'],pcbk:['#2b3450','#141a2c','#0e1322'],pcbg:['#1f8a50','#0f5f39','#0b472a'],fin:['#cfd5e1','#9aa3b8','#747e97'],copper:['#e8a876','#c07a48','#9a5c32'],gold:['#e6c56a','#b8923a','#8f6f28']};
+// 風扇：方框、扇葉、輪轂
+const blades=(cx,cy,r,c,n=9,k='#fff')=>rep(n,i=>`<path d="M${f2(-.1*r)} ${f2(-.3*r)}C${f2(.3*r)} ${f2(-.36*r)} ${f2(.56*r)} ${f2(-.52*r)} ${f2(.62*r)} ${f2(-.72*r)}L${f2(.2*r)} ${f2(-.94*r)}C${f2(.2*r)} ${f2(-.66*r)} ${f2(.02*r)} ${f2(-.5*r)} ${f2(-.18*r)} ${f2(-.26*r)}Z" transform="translate(${f2(cx)} ${f2(cy)}) rotate(${f2(i*360/n)})" fill="${c}" stroke="${k}" stroke-opacity=".25" stroke-width=".4"/>`);
+const fan=(x,y,s,o={})=>{const {f='#1b2548',b='#4a5a92',h='#ff5a36',n=9,e='#6e7fbb'}=o,c=s/2;return Rc(x,y,s,s,f,`rx="${f2(s*.05)}" stroke="${e}" stroke-width=".7"`)+Ci(x+c,y+c,s*.46,'#070b1a',`stroke="${e}" stroke-width=".6"`)+blades(x+c,y+c,s*.45,b,n)+Ci(x+c,y+c,s*.14,h)+Ci(x+c,y+c,s*.07,'#fff','opacity=".25"')+[[.07,.07],[.93,.07],[.07,.93],[.93,.93]].map(([a,d])=>Ci(x+a*s,y+d*s,s*.025,'#070b1a')).join('')};
+// 圓柱（電源、離心風扇、進氣環）
+const cyl=(x,y,z,r,h,c,top='')=>{const [X,Y]=P3(x,y,z+h),a=f2(r*1.2247),b=f2(r*.7071);return `<path d="M${f2(X-a)} ${f2(Y)}V${f2(Y+h)}A${a} ${b} 0 0 0 ${f2(X+a)} ${f2(Y+h)}V${f2(Y)}Z" fill="${c[1]}" ${HL}/><path d="M${f2(X)} ${f2(Y)}V${f2(Y+h+ +b)}A${a} ${b} 0 0 0 ${f2(X+a)} ${f2(Y+h)}V${f2(Y)}Z" fill="${c[2]}" opacity=".7"/>`+onTop(x,y,z+h,Ci(0,0,r,c[0],HL)+top)};
+// 圓角方盒（Mac 用）。open=true 時是開口朝上的空殼
+const rbox=(x,y,z,w,h,r,o={})=>{const id='xg'+(gid++),cx=.866*(x-y),by=.5*(x+y)+w-z,e=.866*(w-.586*r),Lx=f2(cx-e),my=f2(by-h-.5*w),[g0,g1,g2,g3]=o.g||['#8f98b1','#c3cad9','#7f88a2','#667089'];
+ const T=(yy,at,ins=0,rr=r)=>`<rect transform="matrix(.866 .5 -.866 .5 ${f2(cx)} ${f2(by-h-w+yy+ins)})" width="${f2(w-2*ins)}" height="${f2(w-2*ins)}" rx="${f2(rr)}" ${at}/>`;
+ const M=o.front?`mask="url(#${id}m)"`:'';
+ return `<g ${M}><defs>${o.front?`<mask id="${id}m" maskUnits="userSpaceOnUse" x="-400" y="-500" width="800" height="1000"><rect x="-400" y="-500" width="800" height="1000" fill="#fff"/>${T(0,'fill="#000"')}</mask>`:''}<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${Lx}" x2="${f2(cx+e)}"><stop offset="0" stop-color="${g0}"/><stop offset=".44" stop-color="${g1}"/><stop offset=".56" stop-color="${g2}"/><stop offset="1" stop-color="${g3}"/></linearGradient><clipPath id="${id}c"><rect x="${Lx}" y="${my}" width="${f2(2*e)}" height="${f2(h)}"/>${T(h,'')}</clipPath>${o.open?`<clipPath id="${id}i">${T(0,'',3.5,r-3)}</clipPath>`:''}</defs>`
+ +`<rect x="${Lx}" y="${my}" width="${f2(2*e)}" height="${f2(h+w/2+1)}" fill="url(#${id})" clip-path="url(#${id}c)"/>`
+ +`<g transform="matrix(.866 .5 0 1 ${f2(cx-.866*w)} ${f2(by-h-.5*w)})">${o.l||''}</g><g transform="matrix(.866 -.5 0 1 ${f2(cx)} ${f2(by-h)})">${o.r||''}</g>`
+ +(o.front?'':T(0,`fill="${o.c||'#e4e8ef'}" stroke="#fff" stroke-opacity=".7" stroke-width=".7"`))
+ +(o.open?`<g clip-path="url(#${id}i)">${T(0,'fill="#4d566f"',3.5,r-3)}${T(h*.86,'fill="#6f7993"',3.5,r-3)}${T(h*.86,'fill="none" stroke="#3c455e" stroke-width="1"',9,r-8)}</g>`:'')
+ +(o.t?onTop(x,y,z+h,o.t):'')+'</g>'};
+const screw=(x,y,r=1.6)=>Ci(x,y,r,'#c9cfdb')+Ln(`M${x-r*.6} ${y}H${x+r*.6}`,'#4a5369',.5);
+const icq=(x,y,w,h,t='',f='#0b0f1b',s=0)=>Rc(x,y,w,h,f,'rx=".8" stroke="#5c688c" stroke-width=".5"')+(t?Tx(x+w/2,y+h/2+(s||h*.3)*.36,s||h*.3,t,'#c9d2ea',MID):'');
+
+/* ── 直立主機共用：空機殼、側板、主機板、記憶體、散熱器、顯示卡、電源 ── */
+const shell=(w,d,h,o={})=>bx(0,0,0,w,1.5,h,['#33406f','#10173a','#0c1230'],{l:Rc(8,10,w-46,h-22,'#0b1130','stroke="#2c3867" stroke-width=".8" rx="2"')})
+ +bx(0,0,0,1.5,d,h,['#33406f','#1a2350','#141c42'],{r:Rc(d-66,14,44,40,'#0a0f26','stroke="#3d4b82" stroke-width=".7"')+rep(7,i=>Rc(d-70,h*.44+i*9,58,6,'#0a0f26','stroke="#3d4b82" stroke-width=".6"'))})
+ +bx(0,0,0,w,d,1.5,['#1b2450','#26315d','#1b2448'],{t:Ln(rep(8,i=>`M${10+i*(w-20)/7} 8V${d-8}`),'#2f3c70',.8)})
+ +bx(w-5,0,0,5,d,h,K.steel,{r:o.front})+bx(0,0,h-4,w,d,4,K.steel,{t:o.top})
+ +bx(0,d-3,0,w,3,5,K.steel)+bx(0,d-3,0,5,3,h,K.steel);
+const sidePanel=(w,h,y,art)=>bx(0,y,0,w,2,h,['#5a6aa3','#26315d','#1b2448'],{l:art});
+const slotH=(x,y,w,c='#0a0e1b')=>Rc(x,y,w,3.6,c,'stroke="#5c688c" stroke-width=".5" rx=".6"')+Ln(`M${x+3} ${y+1.8}H${x+w-3}`,'#c9a84a',.6,'stroke-dasharray="1 1.2"');
+const slotV=(x,y,h,c='#0a0e1b')=>Rc(x,y,3.2,h,c,'stroke="#5c688c" stroke-width=".5" rx=".6"')+Ln(`M${x+1.6} ${y+3}V${y+h-3}`,'#c9a84a',.6,'stroke-dasharray="1 1.2"');
+const traces=(w,h)=>Ln(rep(9,i=>`M${6+i*w/10} ${h}V${h*.78-i*2}L${12+i*w/10} ${h*.7-i*2}V${h*.52}`),'#5b7cf0',.4,'opacity=".35"')+Ln(rep(6,i=>`M0 ${h*.5+i*4}H${w*.3+i*5}L${w*.36+i*5} ${h*.5+6+i*4}`),'#5b7cf0',.4,'opacity=".3"');
+const caps=(x,y,n,dx=0,dy=5,c='#8f99b0')=>rep(n,i=>Ci(x+i*dx,y+i*dy,1.7,c,'stroke="#0a0e1b" stroke-width=".5"'));
+const chokes=(x,y,n,dx=0,dy=6)=>rep(n,i=>Rc(x+i*dx,y+i*dy,4.4,4.4,'#6a748f','stroke="#0a0e1b" stroke-width=".5" rx=".6"'));
+const stickV=(x,y,z,h,c,o='')=>bx(x,y,z,2.6,15,h,c,{r:Rc(1,2,13,h-4,'#0c1120','rx="1"')+rep(4,i=>Rc(2.4,5+i*(h-8)/4,9.4,(h-16)/4,'#2a3350','rx=".6"'))+Rc(13.6,2,1.4,h-4,'#c9a84a'),l:o});
+const airCooler=(x,y,z,w,d,h,fc)=>bx(x,y,z,w,d,h,K.fin,{l:Rc(1.5,1.5,w-3,h-3,'#b9c0cf','rx="1"')+rep(3,i=>Ci(w*.32,h*(.2+i*.3),2.3,'#d99a63','stroke="#8a5229" stroke-width=".6"')+Ci(w*.68,h*(.2+i*.3),2.3,'#d99a63','stroke="#8a5229" stroke-width=".6"'))
+  ,t:Ln(rep(Math.floor(d/2.4),i=>`M0 ${1.6+i*2.4}H${w}`),'#5f6982',.9),r:Ln(rep(Math.floor(d/2.4),i=>`M${1.6+i*2.4} 0V${h}`),'#4a546e',.9)})
+ +bx(x+w,y+(d-h)/2-1,z,9,h+2,h,K.black,{r:fan(1,0,h,fc)});
+const gpuFlat=(x,y,z,w,d,h,c,o)=>bx(x-2,y-3,z-3,2,d+3,h+7,K.alu)+bx(x,y,z,w,d,h,c,o);
+const psuBox=(x,y,z,w,d,h,name,sub)=>bx(x,y,z,w,d,h,K.black,{l:Rc(5,6,w-10,h-12,'#0d111d','stroke="#4a5472" stroke-width=".6" rx="1.5"')+Tx(w/2,h/2+1,8.6,name,'#e6eaf4',MID)+Tx(w/2,h/2+9,4.6,sub,'#ff8a6d',MID),
+ t:Rc(6,8,w-12,d-16,'#e4e8ef','rx="1.5" opacity=".9"')+Ln(rep(6,i=>`M11 ${16+i*7}H${w-(i%2?26:16)}`),'#5b6890',1.4)+Rc(w-24,d-22,12,8,'#15171c'),
+ r:rep(3,j=>rep(6,i=>Rc(6+i*(d-12)/6,6+j*10,(d-12)/6-3,6.4,'#05070f','stroke="#5c688c" stroke-width=".5" rx=".8"')))});
+
+const XV=[];
+/* 1 W680 工作站 */
+{const W=200,D=96,H=205,front=Rc(4,4,D-8,H-8,'#0e1430','rx="2"')+fan(12,38,72,{f:'#141b3c'})+fan(12,116,72,{f:'#141b3c'})+perf(4,34,D-8,H-40,'#8fa0d6',.35,3)+Rc(8,10,D-16,14,'#26315d','stroke="#8fa0d6" stroke-width=".5" rx="1.5"')+Ci(16,17,3,'#38e07b')+Rc(26,15,10,4,'#c3cadb','rx="1"')+Rc(40,15,10,4,'#c3cadb','rx="1"')+Rc(54,15.4,8,3,'#0a0e1b','rx="1.5"');
+ const mb=Rc(1,1,109,137,'#131a2e')+traces(110,138)+Rc(36,30,28,28,'#c9cfdb','rx="1"')+Rc(39,33,22,22,'#101626')+Ln('M39 33H61V55H39Z','#c9a84a',1.4,'stroke-dasharray=".8 1"')+chokes(27,24,6)+chokes(36,20,5,6,0)+[74,79,84,89].map((x,i)=>slotV(x,10,66,i%2?'#1f4fd6':'#0a0e1b')).join('')+Rc(100,26,7,26,'#d8dde8','rx="1"')+Ln('M103.5 28V50','#4a5369',3,'stroke-dasharray="2 1.4"')+slotH(14,84,72,'#8f99b0')+slotH(14,102,72)+slotH(14,120,72)+Rc(20,90,54,7,'#0c1120','stroke="#5c688c" stroke-width=".4"')+rep(4,i=>Rc(101,92+i*8,8,6,'#0a0e1b','stroke="#5c688c" stroke-width=".4"'))+caps(94,100,5)+Ci(88,128,3.4,'#c9cdd5')+[[5,5],[105,5],[5,70],[105,80],[5,133],[105,133]].map(a=>screw(...a)).join('');
+ XV.push({s:.94,o:[392,247],aria:'W680 工作站的爆炸圖：機殼側板打開，主機板、處理器、散熱器、四條記憶體、RTX PRO 5000 顯示卡、NVMe SSD 和電源依序往外拉開',
+  guide:[[[52,97,150],[52,310,150]],[[60,97,94],[60,330,94]]],
+  parts:[
+  {g:shell(W,D,H,{front,top:perf(16,14,W-40,D-28,'#141b40',.9,3.4)+Rc(W-18,34,10,28,'#38456f','rx="2"')})},
+  {v:[0,127,0],in:1,g:bx(6,131,56,111,2,139,K.pcbk,{l:mb})+bx(8,133,148,14,12,44,K.dark,{l:Tx(-34,9,6,'W680','#8fa0d6','transform="rotate(-90)"')})+bx(34,133,177,34,7,10,K.steel)+bx(86,133,66,22,4,24,K.steel,{l:Ln('M3 5H19M3 9H15','#8fa0d6',1)}),l:['W680 主機板','吃得下 ECC 記憶體',[62,133,189],[20,36],'s']},
+  {v:[20,166,-53],in:1,g:psuBox(34,170,-50,80,66,40,'Ai1300P','MSI MEG'),l:['1300W 電源','MSI MEG Ai1300P',[114,206,-32],[410,488],'s']},
+  {v:[0,144,0],in:1,g:[74,80,86,92].map(x=>stickV(x+6,150,119,66,['#38e07b','#1c7a45','#125a31'])).join(''),l:['192GB DDR5 ECC','四條插滿',[81,164,185],[20,80],'s',1]},
+  {v:[0,199,0],in:1,g:bx(41,205,137,24,2.4,24,K.alu,{l:Rc(2.5,2.5,19,19,'#d5dae4','rx="1.5" stroke="#8f99b0" stroke-width=".6"')+Tx(12,11,4.8,'i7','#3b4670',MID)+Tx(12,17,4,'13700K','#3b4670',MID)}),l:['i7-13700K','16 核 24 緒',[42,206,161],[20,124],'s']},
+  {v:[0,185,0],in:1,g:bx(40,190,97,36,2,10,['#2b3450','#1f8a50','#0f5f39'],{l:Rc(2,2,12,6,'#0b0f1b')+Rc(16,2,8,6,'#0b0f1b')+Rc(26,2.4,5,5,'#8f99b0')+Rc(34,1,2,8,'#c9a84a')})},
+  {v:[0,230,0],in:1,g:gpuFlat(8,240,84,122,52,19,['#3d434f','#20242d','#171a21'],{t:Rc(3,3,116,46,'#2b303a','rx="2" stroke="#6b7283" stroke-width=".6"')+Tx(10,30,10.6,'RTX PRO 5000','#e8ebf2')+Tx(12,40,5.4,'NVIDIA','#76d02b')+rep(5,i=>Rc(96,9+i*7,18,3.4,'#0c0e13','rx="1.7"')),l:Rc(3,4,116,11,'#14171d','rx="1.5"')+Tx(10,12.4,7,'NVIDIA RTX PRO','#cfd5e1')+Rc(92,5.4,22,8,'#76d02b','opacity=".85" rx="1"'),r:rep(5,i=>Rc(6+i*9,4,5,11,'#07080c','rx="1"'))}),l:['RTX PRO 5000','72GB 顯存',[9,292,96],[20,484],'s',1]},
+  {v:[0,237,28],in:1,g:airCooler(36,245,156,24,56,60,{f:'#1a2036',b:'#56628a'}),l:['散熱器','',[42,290,216],[20,168],'s']},
+  {v:[0,234,0],ghost:1,g:sidePanel(W,H,330,Rc(4,4,W-8,H-8,'none','rx="3" stroke="#fff" stroke-opacity=".25" stroke-width=".8"')+perf(26,40,82,60,'#0a1029',.9,3.4)+perf(90,140,82,40,'#0a1029',.9,3.4)+Rc(4,H-16,W-8,4,'#1f4fd6')+Ci(8,20,2.4,'#c3cadb')+Ci(8,H-24,2.4,'#c3cadb'))}]});}
+
+/* 2 Ryzen 9 9950X3D 主力桌機：CH270 直立機殼，玻璃在正面，水冷排在左側、顯卡直立在右側 */
+{const W=128,D=104,H=205,NF={f:'#c9ab82',b:'#7a4a34',h:'#7a4a34',e:'#8d6f4b'},PA={f:'#171a22',b:'#3a3f4d',h:'#b8925a',e:'#59607a',n:9};
+ const mb=Rc(1,1,109,109,'#131720')+traces(110,110)+Rc(38,38,30,30,'#c9cfdb','rx="1"')+Rc(41,41,24,24,'#101626')+Ln('M41 41H65V65H41Z','#c9a84a',1.4,'stroke-dasharray=".8 1"')+chokes(28,38,6,0,5.4)+chokes(38,72,5,6,0)+slotH(24,14,62)+slotH(24,21,62)+slotV(92,16,78,'#8f99b0')+slotV(101,16,60)+Rc(6,14,7,28,'#d8dde8','rx="1"')+caps(78,60,6,0,6)+Rc(22,86,54,9,'#262b38','stroke="#59607a" stroke-width=".5" rx="1"')+Tx(49,92.8,5.4,'M.2','#8f99b0',MID)+[[4,4],[106,4],[4,106],[106,106]].map(a=>screw(...a)).join('');
+ const fr=bx(0,0,0,W,1.5,H,K.dark)+bx(0,0,0,1.5,D,H,K.dark,{r:perf(8,20,D-16,H-46,'#070b1a',.9,3.4)})+bx(0,0,0,W,D,22,K.black,{l:Rc(12,6,W-24,10,'#07090f','rx="2" stroke="#59607a" stroke-width=".5"')+Tx(20,13.7,7,'5290','#7fe8d0')+Tx(56,13.7,7,'48°C','#7fe8d0')+Tx(90,13.7,7,'120W','#7fe8d0'),r:perf(8,5,D-16,12,'#05070f',.9,2.8),t:perf(10,10,W-20,D-20,'#0a0d17',.9,3.4)})
+  +bx(W-4,0,22,4,D,H-22,K.black,{r:perf(8,10,D-24,H-46,'#05070f',.95,3)+Rc(D-12,10,8,8,'none','stroke="#7fe8d0" stroke-width=".8" rx="1"')})+bx(0,0,H-4,W,D,4,K.black,{t:perf(8,8,W-16,D-16,'#0a0d17',.95,3)})+bx(0,D-3,22,4,3,H-26,K.black)+bx(W-20,D-3,22,20,3,H-26,K.black,{l:Rc(7,12,6,6,'none','stroke="#7fe8d0" stroke-width=".8" rx="1"')+rep(3,i=>Rc(8.5,26+i*12,3,8,'#05070f','rx="1"'))});
+ XV.push({s:1,o:[345,268],aria:'9950X3D 主力桌機的爆炸圖：直立小機殼正面玻璃拿掉，左側水冷排帶三顆風扇、上方兩顆風扇、下方一顆風扇，中間是主機板、處理器、水冷頭、記憶體，右側是直立的 RTX 5080，上方是電源',
+  guide:[[[60,60,205],[60,60,250]],[[60,104,94],[60,290,94]],[[0,60,110],[-110,60,110]]],
+  parts:[
+  {v:[0,0,-116],in:1,g:bx(36,50,-108,58,58,11,K.black,{t:fan(2,2,54,{f:'#14161d',b:'#2c3140',h:'#8fa9ff',e:'#8fa9ff'})}),l:['底部進氣','追風者 D30',[94,107,-103],[410,520],'s']},
+  {g:fr},
+  {v:[-136,0,0],in:1,g:bx(-132,34,16,13,58,182,K.black,{l:Ln(rep(30,i=>`M2 ${6+i*5.8}H11`),'#3d455c',1.2)})+[0,1,2].map(i=>bx(-119,34,17+i*60,11,58,58,K.black,{r:fan(1,1,56,PA)})).join(''),l:['360 水冷排','三顆風扇往外排',[-119,64,199],[20,40],'s',1]},
+  {v:[0,0,62],in:1,g:bx(4,22,250,58,58,11,['#c9ab82','#8d6f4b','#6d5337'],{t:fan(1,1,56,NF)})+bx(64,22,250,58,58,11,['#c9ab82','#8d6f4b','#6d5337'],{t:fan(1,1,56,NF)}),l:['上方排氣','貓頭鷹 ×2',[120,40,261],[478,44],'s']},
+  {v:[0,90,0],in:1,g:bx(36,140,160,60,30,57,K.black,{l:Rc(4,4,52,49,'#0c0e14','rx="2" stroke="#59607a" stroke-width=".6"')+Tx(30,27,11,'LOKI','#f1f3f7',MID)+Tx(30,37,6,'1200W','#ff5a36',MID)+Ln('M10 44H50','#ff5a36',1),t:perf(6,5,48,20,'#05070f',.9,2.8)}),l:['1200W 電源','ROG LOKI，鈦金',[96,142,216],[478,106],'s']},
+  {v:[0,136,0],in:1,g:bx(8,140,36,111,2,111,K.pcbk,{l:mb})+bx(12,142,130,72,8,13,K.black,{l:Tx(36,9,6,'MPOWER','#c9d2ea',MID)})+bx(12,142,82,14,9,42,K.black)+bx(70,142,44,20,4,20,K.steel),l:['B850MPOWER','M-ATX 主機板',[83,148,142],[478,168],'s']},
+  {v:[0,188,0],in:1,g:bx(48,198,82,24,2.4,24,K.alu,{l:Rc(2,2,20,20,'#d5dae4','rx="4" stroke="#8f99b0" stroke-width=".6"')+Tx(12,11,4.6,'RYZEN 9','#3b4670',MID)+Tx(12,17,4.2,'9950X3D','#c2410c',MID)}),l:['9950X3D','16 核 32 緒',[49,200,106],[20,284],'s',1]},
+  {v:[0,170,0],in:1,g:[0,8].map(i=>bx(30,178,126+i,62,16,2.6,['#3a4157','#8f99b0','#5c6580'],{l:Rc(1,.4,60,1.8,'#c9cfdb'),t:Rc(2,3,58,11,'#1c2130','rx="1"')+Tx(31,11,5.4,'CRUCIAL PRO','#8fa0d6',MID)})).join(''),l:['96GB DDR5','兩條 48GB',[34,194,136],[20,228],'s']},
+  {v:[0,228,0],in:1,g:bx(42,240,76,36,20,36,K.black,{l:Rc(2,2,32,32,'#05070f','rx="6" stroke="#8f99b0" stroke-width=".8"')+Ci(18,18,12.5,'none','stroke="#1f4fd6" stroke-width="2.4"')+Ln('M18 5.5A12.5 12.5 0 0 1 30.5 18','#ff5a36',2.4)+Tx(18,21,8.4,'48°','#fff',MID)}),l:['水冷頭','上面有小螢幕',[43,260,96],[20,352],'s']},
+  {v:[82,88,-20],in:1,g:bx(180,132,14,24,54,140,['#3a4157','#23283a','#1a1e2b'],{l:Tx(-70,15,8,'GEFORCE RTX','#cfd5e1','text-anchor="middle" transform="rotate(-90)"')+Rc(3,4,3,132,'#c9a84a'),r:Rc(1.5,1.5,51,137,'#12151f','rx="3" stroke="#6b7283" stroke-width=".7"')+rep(3,i=>Ci(27,25+i*45,21,'#07090f','stroke="#b8925a" stroke-width="1.1"')+blades(27,25+i*45,20,'#454c60',11)+Ci(27,25+i*45,6,'#b8925a')),t:Rc(4,6,16,42,'#4b536b','rx="2"')}),l:['RTX 5080','16GB，直立安裝',[204,142,60],[478,420],'s',1]},
+  {v:[0,186,0],ghost:1,g:bx(0,290,22,W-20,2,H-22,['#9fb0e8','#8fa9ff','#5b7cf0'],{l:Rc(0,0,W-20,H-22,'#cfe0ff','opacity=".16"')+Ln('M10 160L70 20M24 168L84 28','#fff',2,'opacity=".5"')})}]});}
+
+/* 3 Mac Studio：由下而上是底蓋、圓形電源、內框、邏輯板、風扇與散熱模組、鋁殼 */
+{const w=150,r=34,vent=(R,n,l=6)=>rep(n,i=>{const a=i*2*Math.PI/n;return `<path d="M${f2(75+R*Math.cos(a))} ${f2(75+R*Math.sin(a))}L${f2(75+(R+l)*Math.cos(a))} ${f2(75+(R+l)*Math.sin(a))}" stroke="#0a0e1b" stroke-width="1.6"/>`});
+ const mem=(x,y)=>Rc(x,y,15,22,'#0b0f1b','stroke="#5c688c" stroke-width=".6" rx="1"')+Rc(x+2,y+2,11,18,'#161c2d');
+ const board=Rc(5,5,140,140,'#141a2a','rx="26" stroke="#4a5472" stroke-width=".8"')+`<g transform="translate(16 12) scale(.82)">${traces(140,140)}</g>`+Rc(42,34,66,58,'#2a3350','stroke="#c9a84a" stroke-width="2.4" rx="2"')+mem(46,40)+mem(46,64)+mem(89,40)+mem(89,64)+Rc(63,42,24,42,'#d5dae4','rx="1.5" stroke="#fff" stroke-width=".6"')+Tx(75,62,8,'M4','#1c2130',MID)+Tx(75,71,6.4,'MAX','#1c2130',MID)+caps(20,46,7,0,8)+chokes(28,44,7,0,8)+chokes(113,44,7,0,8)+caps(124,46,7,0,8)+rep(8,i=>Rc(26+i*12.5,100,9,6,'#3a4157','rx=".8"'))+rep(4,i=>Rc(38+i*20,14,14,12,'#aab2c5','rx="1" stroke="#5c688c" stroke-width=".5"'))+Rc(22,116,34,18,'#0b0f1b','stroke="#5c688c" stroke-width=".6" rx="1"')+Rc(94,116,34,18,'#0b0f1b','stroke="#5c688c" stroke-width=".6" rx="1"')+[[14,34],[136,34],[34,138],[116,138]].map(a=>screw(...a,2)).join('');
+ const ports=usbc(0,0);
+ XV.push({s:1,o:[322,384],aria:'Mac Studio 的爆炸圖，由上而下是鋁殼、雙風扇與散熱模組、裝著 M4 Max 的邏輯板、SSD 模組、圓形電源、帶一圈進氣孔的底蓋',
+  guide:[[[75,75,0],[75,75,300]]],
+  parts:[
+  {v:[0,0,-123],g:rbox(0,0,0,w,7,r,{c:'#aab2c5',t:Ci(75,75,66,'#2a3044')+vent(56,72,7)+Ci(75,75,53,'#c3cad9','stroke="#fff" stroke-width=".6"')+[[75,28],[75,122],[28,75],[122,75]].map(a=>screw(...a,2)).join('')}),l:['底蓋','一圈都是進氣孔',[140,120,4],[468,450],'s']},
+  {v:[0,0,-83],g:cyl(75,75,48,56,17,K.black,Ci(0,0,50,'#1a1e2b','stroke="#4a5472" stroke-width=".7"')+Rc(-34,-20,30,26,'#0c0f18','rx="2" stroke="#4a5472" stroke-width=".5"')+Ci(18,-14,9,'#b8923a')+Ci(18,-14,5,'#0c0f18')+Ci(24,12,6,'#3a4157')+Ci(10,18,6,'#3a4157')+Rc(-30,16,26,12,'#8a5a2c','rx="1.5"')+Tx(-19,-5,7,'AC','#8fa0d6',MID)+[[0,-46],[46,0],[0,46],[-46,0]].map(a=>screw(...a,1.8)).join('')),l:['電源','圓的，塞在最底層',[24,100,65],[24,402],'s']},
+  {v:[112,0,-38],in:1,g:bx(172,54,112,36,20,3,K.pcbk,{t:Rc(3,3,13,14,'#0b0f1b','stroke="#8f99b0" stroke-width=".5"')+Rc(18,3,13,14,'#0b0f1b','stroke="#8f99b0" stroke-width=".5"')+Rc(33,2,2,16,'#c9a84a')}),l:['SSD 模組','插槽式的小卡',[206,60,114],[468,356],'s']},
+  {v:[0,0,-32],g:rbox(4,4,118,w-8,4,r-4,{c:'#1c2438',g:['#2a3350','#4a5472','#1c2130','#141824'],t:`<g transform="translate(-4 -4)">${board}</g>`}),l:['M4 Max','記憶體和晶片封在同一塊',[72,70,122],[24,312],'s',1]},
+  {v:[0,0,42],g:bx(14,12,198,120,34,34,K.fin,{l:Ln(rep(39,i=>`M${2+i*3} 0V34`),'#58627c',1.1),r:Ln(rep(11,i=>`M${2+i*3} 0V34`),'#4a546e',1.1),t:Rc(3,3,114,28,'#b9c0cf','rx="2"')+Ln('M8 12H112M8 22H112','#d99a63',3.4)})+cyl(44,90,196,32,22,K.black,Ci(0,0,28,'#0a0d17','stroke="#59607a" stroke-width=".8"')+blades(0,0,26,'#4a5472',19)+Ci(0,0,9,'#1c2130','stroke="#8f99b0" stroke-width=".7"'))+cyl(108,90,196,32,22,K.black,Ci(0,0,28,'#0a0d17','stroke="#59607a" stroke-width=".8"')+blades(0,0,26,'#4a5472',19)+Ci(0,0,9,'#1c2130','stroke="#8f99b0" stroke-width=".7"')),l:['雙風扇散熱模組','佔掉肚子一大半',[136,96,214],[468,232],'s']},
+  {v:[0,0,155],g:rbox(0,0,285,w,72,r,{l:`<g transform="translate(46 40) scale(3)">${usbc(0,0)+usbc(4.9,0)}<rect x="10.4" y=".2" width="8" height="1" rx=".3" fill="#262d45"/><circle cx="21" cy=".7" r=".6" fill="#38e07b"/></g>`+Ln(`M30 69H${w-6}`,'#343c56',2.6,'stroke-dasharray="1.6 2.2"'),r:Ln(`M4 69H${w-30}`,'#2a3149',2.6,'stroke-dasharray="1.6 2.2"')}),l:['鋁殼','整塊鋁做的',[14,120,330],[24,122],'s']}]});}
+
+/* 4 Mac mini：從底部拆，所以整台翻過來。由下而上是鋁殼、電源、邏輯板、SSD、喇叭、風扇、天線板、底蓋 */
+{const w=132,r=29,c=w/2,MP=`<g transform="translate(40 20) scale(2.9)">${usbc(0,0)+usbc(4.6,0)}<circle cx="11.6" cy=".65" r=".9" fill="#262d45"/></g>`,ring=(R,n,l)=>rep(n,i=>{const a=i*2*Math.PI/n;return `<path d="M${f2(c+R*Math.cos(a))} ${f2(c+R*Math.sin(a))}L${f2(c+(R+l)*Math.cos(a))} ${f2(c+(R+l)*Math.sin(a))}" stroke="#0a0e1b" stroke-width="1.5"/>`});
+ const psu=Rc(4,4,124,124,'#17301f','rx="25" stroke="#2fb36b" stroke-width=".8"')+Rc(16,24,40,34,'#c9a84a','rx="3" stroke="#7a5f22"')+Rc(20,28,32,26,'#8a5a2c','rx="2"')+rep(3,i=>Ci(74+i*17,34,7.4,'#1f4fd6','stroke="#c9d2ea" stroke-width=".9"')+Ln(`M${69+i*17} 34H${79+i*17}`,'#c9d2ea',1))+Rc(66,54,46,22,'#0b0f1b','rx="1.5"')+Ln('M70 60H108M70 65H108M70 70H108','#59607a',1.2)+Rc(18,74,26,30,'#d8dde8','rx="2"')+Rc(54,88,30,18,'#3a4157','rx="1.5"')+Ci(100,96,8,'#b8923a')+Ci(100,96,4,'#17301f')+[[12,40],[120,60],[44,118],[90,120]].map(a=>screw(...a,2)).join('');
+ const lb=Rc(4,4,124,124,'#141a2a','rx="25" stroke="#4a5472" stroke-width=".8"')+`<g transform="translate(15 10) scale(.8)">${traces(124,124)}</g>`+Rc(20,74,34,28,'#d5dae4','rx="1.5" stroke="#fff" stroke-width=".6"')+Tx(37,93,13,'M4','#1c2130',MID)+Rc(57,75,12,26,'#0b0f1b','stroke="#5c688c" stroke-width=".6"')+Rc(72,75,12,26,'#0b0f1b','stroke="#5c688c" stroke-width=".6"')+chokes(92,74,5,0,7)+chokes(100,74,5,0,7)+rep(6,i=>Rc(24+i*13,110,9,7,'#3a4157','rx=".8"'))+rep(4,i=>Rc(112,34+i*17,13,12,'#aab2c5','rx="1" stroke="#5c688c" stroke-width=".5"'));
+ const arc=(R0,R1)=>{const p=(R,a)=>`${f2(70+R*Math.cos(a))} ${f2(62+R*Math.sin(a))}`;let d='';for(let a=Math.PI*1.02;a<Math.PI*1.98;a+=.085)d+=`M${p(R0,a)}L${p(R1,a)}`;return d};
+ XV.push({s:1,o:[322,398],aria:'Mac mini 翻過來的爆炸圖，由上而下是底蓋、天線板、風扇、SSD 模組和喇叭、邏輯板、電源、鋁殼',
+  guide:[[[66,66,40],[66,66,392]]],
+  parts:[
+  {g:rbox(0,0,0,w,52,r,{open:1}),l:['鋁殼','翻過來才拆得開',[10,120,20],[24,436],'s']},
+  {v:[0,0,70],g:rbox(4,4,78,w-8,4,r-4,{c:'#17301f',g:['#1f8a50','#2fb36b','#0f5f39','#0b472a'],t:`<g transform="translate(-4 -4)">${psu}</g>`})+bx(22,28,82,34,28,9,K.gold)+cyl(76,36,82,7,9,['#c9d2ea','#1f4fd6','#173fb3'])+cyl(94,36,82,7,9,['#c9d2ea','#1f4fd6','#173fb3']),l:['電源','塞在機身裡，沒有變壓器磚',[124,90,82],[468,346],'s']},
+  {v:[0,0,126],g:rbox(4,4,150,w-8,4,r-4,{c:'#1c2438',g:['#2a3350','#4a5472','#1c2130','#141824'],t:`<g transform="translate(-4 -4)">${lb}</g>`})+onTop(0,0,154,Ln(arc(40,56),'#5f6982',2.2))+onTop(0,0,162,Ln(arc(40,56),'#cfd5e1',1.6)+Ln('M14 64A56 56 0 0 1 126 64','#e3e7ef',1.4)+Ln('M30 63A40 40 0 0 1 110 63','#aab2c5',1.4)),l:['M4 邏輯板','32GB 統一記憶體',[36,90,154],[24,320],'s',1]},
+  {v:[-40,20,176],in:1,g:bx(4,106,206,34,22,2.6,K.pcbk,{t:Rc(3,3,13,16,'#0b0f1b','stroke="#8f99b0" stroke-width=".5"')+Rc(18,3,8,16,'#0b0f1b','stroke="#8f99b0" stroke-width=".5"')+Rc(30,2,2.4,18,'#c9a84a')}),l:['SSD 模組','小小一片',[6,126,208],[24,224],'s']},
+  {v:[24,10,176],in:1,g:bx(84,46,206,40,20,10,K.black,{t:Ci(28,10,7,'#0a0d17','stroke="#8f99b0" stroke-width=".8"')+Ci(28,10,3,'#4a5472')+Rc(4,5,14,10,'#23283a','rx="2"')}),l:['喇叭','',[122,50,214],[468,240],'s']},
+  {v:[0,0,218],g:cyl(66,66,248,50,11,K.black,Ci(0,0,45,'#1a1e2b','stroke="#59607a" stroke-width=".8"')+Ci(0,0,24,'#07090f','stroke="#8f99b0" stroke-width=".7"')+blades(0,0,23,'#4a5472',17)+Ci(0,0,8,'#23283a','stroke="#8f99b0" stroke-width=".7"')+rep(6,i=>{const a=i*Math.PI/3;return Ci(40*Math.cos(a),40*Math.sin(a),2,'#c9cfdb')})),l:['風扇','只有一顆，很安靜',[112,66,256],[468,176],'s']},
+  {v:[0,0,258],g:rbox(4,4,304,w-8,4,r-4,{c:'#2a3044',g:['#3a4157','#59607a','#23283a','#1a1e2b'],t:`<g transform="translate(-4 -4)">${Ci(c,c,50,'#1c2130','stroke="#59607a" stroke-width=".7"')}${[20,140,260].map(a=>`<path d="M${f2(c+36*Math.cos(a*Math.PI/180))} ${f2(c+36*Math.sin(a*Math.PI/180))}A36 36 0 0 1 ${f2(c+36*Math.cos((a+84)*Math.PI/180))} ${f2(c+36*Math.sin((a+84)*Math.PI/180))}" fill="none" stroke="#c9a84a" stroke-width="9" opacity=".85"/>`).join('')}${Ci(c,c,18,'#3a4157','stroke="#8f99b0" stroke-width=".7"')+screw(c,c,2.4)}</g>`}),l:['天線板','Wi-Fi 天線都在這層',[12,100,308],[24,128],'s']},
+  {v:[0,0,308],g:rbox(0,0,360,w,5,r,{c:'#c3cad9',t:Ci(c,c,56,'#23283a')+ring(47,64,7)+Ci(c,c,45,'#d5dae4','stroke="#fff" stroke-width=".6"')+Tx(c,c+4,13,'Mac mini','#7f88a2',MID)+Ci(108,108,4.6,'#aab2c5','stroke="#6b748f" stroke-width=".8"')}),l:['底蓋','電源鍵藏在這一角',[108,108,365],[468,84],'s']},
+  {g:rbox(0,0,0,w,52,r,{front:1,l:MP})}]});}
+
+/* 5 EPYC 7542 工作站 */
+{const W=206,D=100,H=212,front=Rc(4,4,D-8,H-8,'#0e1430','rx="2"')+rep(3,i=>Rc(9,12+i*20,D-18,16,'#26315d','stroke="#8fa0d6" stroke-width=".6" rx="1.5"')+Ln(`M15 ${20+i*20}H60`,'#8fa0d6',1.2,'opacity=".6"')+Ci(D-17,20+i*20,2.2,'#38e07b'))+fan(18,76,62,{f:'#141b3c'})+fan(18,142,62,{f:'#141b3c'})+perf(8,74,D-16,H-82,'#8fa0d6',.3,3);
+ const dx=[8,13,18,23,83,88,93,98];
+ const mb=Rc(1,1,109,137,'#0f3d2a')+traces(110,138)+Rc(33,22,44,52,'#c9cfdb','rx="1.5" stroke="#8f99b0"')+Rc(37,27,36,42,'#101626')+Ln('M37 27H73V69H37Z','#c9a84a',1.4,'stroke-dasharray=".8 1"')+dx.map((x,i)=>slotV(x,14,68,i%2?'#1f4fd6':'#0a0e1b')).join('')+chokes(34,12,7,6,0)+rep(5,i=>slotH(10,90+i*9.6,i%2?44:70))+Rc(90,94,14,14,'#0b0f1b','stroke="#8f99b0" stroke-width=".5"')+Tx(97,102.4,4,'BMC','#8f99b0',MID)+Rc(101,28,7,26,'#d8dde8','rx="1"')+rep(4,i=>Rc(88+i*5.4,116,4,12,'#0a0e1b','stroke="#5c688c" stroke-width=".4"'))+[[5,5],[105,5],[5,86],[105,86],[5,133],[105,133]].map(a=>screw(...a)).join('');
+ XV.push({s:.9,o:[398,250],aria:'EPYC 7542 工作站的爆炸圖：單路伺服器主機板、EPYC 處理器、散熱器、八條記憶體、RTX 3080 Ti、尾端加裝風扇的 T40、1300W 電源',
+  guide:[[[60,101,155],[60,330,155]],[[60,101,100],[60,350,100]]],
+  parts:[
+  {g:shell(W,D,H,{front,top:Rc(22,16,48,10,'#26315d','rx="4"')+Rc(22,74,48,10,'#26315d','rx="4"')+perf(90,16,96,D-32,'#141b40',.9,3.4)})},
+  {v:[0,131,0],in:1,g:bx(6,135,60,111,2,139,['#2fb36b','#0f3d2a','#0b2e1f'],{l:mb})+bx(12,137,186,22,14,12,K.alu)+bx(38,137,186,16,14,10,K.alu),l:['單路伺服器主機板','EPYC 專用的大插座',[62,137,199],[20,36],'s']},
+  {v:[26,166,-65],in:1,g:psuBox(40,170,-62,80,66,40,'Ai1300P','MSI MEG'),l:['1300W 電源','跟 W680 同款',[120,206,-44],[430,506],'s']},
+  {v:[0,144,0],in:1,g:dx.map(x=>stickV(x+6,150,116,68,['#38e07b','#1c7a45','#125a31'])).join(''),l:['128GB 記憶體','八通道，八條',[15,164,184],[20,80],'s']},
+  {v:[0,217,0],in:1,g:bx(42,225,132,38,3,46,K.alu,{l:Rc(3,3,32,40,'#d5dae4','rx="1.5" stroke="#8f99b0" stroke-width=".7"')+Tx(19,20,7.6,'EPYC','#3b4670',MID)+Tx(19,29,6,'7542','#c2410c',MID)+Ln('M7 35H31','#8f99b0',.8)}),l:['EPYC 7542','32 核 64 緒',[43,227,178],[20,124],'s',1]},
+  {v:[0,230,2],in:1,g:gpuFlat(8,240,92,130,54,20,['#3a4157','#23283a','#1a1e2b'],{t:Rc(3,3,124,48,'#2a3044','rx="2" stroke="#6b7283" stroke-width=".6"')+Tx(12,31,13,'RTX 3080 Ti','#e8ebf2')+Tx(12,41,5.4,'GEFORCE','#76d02b')+rep(5,i=>Rc(104,9+i*7.4,18,3.6,'#0a0d17','rx="1.8"')),l:Rc(3,4,124,12,'#12151f','rx="1.5"')+Tx(10,12.8,7.4,'GEFORCE RTX','#cfd5e1')}),l:['RTX 3080 Ti','ComfyUI 生圖主力',[10,293,102],[20,456],'s']},
+  {v:[0,230,-14],in:1,g:gpuFlat(8,240,30,122,52,19,['#4a4636','#2a2820','#1f1d17'],{t:Rc(3,3,116,46,'#35322a','rx="2" stroke="#8d8566" stroke-width=".6"')+Tx(12,30,14,'T40','#e6c56a')+Tx(12,40,5.4,'24GB','#cfd5e1'),l:Ln(rep(38,i=>`M${4+i*3} 3V16`),'#b8923a',1.2)})+bx(130,238,28,10,56,24,K.black)+bx(140,246,20,11,40,40,K.black,{r:fan(0,0,40,{f:'#14161d',b:'#59607a'})}),l:['T40 24GB','資料中心卡，尾端風扇是自己加的',[34,291,36],[20,506],'s',1]},
+  {v:[0,254,37],in:1,g:airCooler(40,262,165,26,58,62,{f:'#1a2036',b:'#56628a'}),l:['散熱器','',[46,310,227],[20,168],'s']},
+  {v:[0,250,0],ghost:1,g:sidePanel(W,H,350,Rc(4,4,W-8,H-8,'none','rx="3" stroke="#fff" stroke-opacity=".25" stroke-width=".8"')+perf(40,36,120,84,'#0a1029',.9,3.4)+Rc(W-34,136,16,40,'#26315d','rx="4" stroke="#8fa0d6" stroke-width=".7"')+Rc(20,H-30,40,14,'#c3cadb','rx="2"'))}]});}
+
+/* 6 R740xd 裡的推論卡：一張 T4、一張 A2000 拆開，另一張 T4 保持原樣 */
+{const L=122,B=50,brk=(x,y,z,n)=>bx(x-3,y-3,z-4,2.4,B+6,n,K.alu);
+ const fing=`<path d="M22 0H34M38 0H84" stroke="#e6c56a" stroke-width="7" stroke-dasharray="2.4 .9"/>`;
+ const gd=(x,y)=>Rc(x,y,13,10,'#0b0f1b','stroke="#8f99b0" stroke-width=".5" rx=".8"');
+ const t4p=Rc(1,1,L-2,B-2,'#17804a')+traces(L,B)+fing+Rc(40,12,28,26,'#c9cfdb','rx="1"')+Rc(45,16,18,18,'#23283a')+Tx(54,28,6.6,'TU104','#c9d2ea',MID)+[[22,8],[22,21],[22,34],[73,8],[73,21],[73,34],[40,39.4],[55,39.4]].map(a=>gd(...a)).join('')+chokes(92,8,6,0,6)+chokes(99,8,6,0,6)+caps(108,10,6,0,6)+[[5,5],[5,45],[117,5],[117,45]].map(a=>screw(...a)).join('');
+ const a2p=Rc(1,1,L-2,B-2,'#17804a')+traces(L,B)+fing+Rc(34,12,28,26,'#c9cfdb','rx="1"')+Rc(39,16,18,18,'#23283a')+Tx(48,28,6.6,'GA106','#c9d2ea',MID)+[[17,8],[17,21],[17,34],[66,8],[66,21],[66,34]].map(a=>gd(...a)).join('')+chokes(88,8,5,0,7)+chokes(96,8,5,0,7)+caps(106,10,5,0,7)+[[5,5],[5,45],[117,5],[117,45]].map(a=>screw(...a)).join('');
+ const finT=(n,c='#8a6f33')=>Ln(rep(n,i=>`M${3+i*3} 2V${B-2}`),c,1.3);
+ const T4T=Rc(2,2,L-4,B-4,'#173fb3','rx="2" stroke="#8fa9ff" stroke-width=".7"')+Tx(14,38,25,'T4','#fff')+Tx(15,14,6.4,'TESLA','#c9d2ea')+Ln(rep(8,i=>`M${96+i*3} 6V${B-6}`),'#d0d5e0',1.3);
+ const BL=['#4a76f0','#1f4fd6','#173fb3'],GR=['#2fb36b','#17693c','#0f4a2a'];
+ const A=[-113,0],E=[78,0];
+ const at=(o,g)=>`<g transform="translate(${o[0]} ${o[1]})">${g}</g>`;
+ XV.push({s:1,o:[320,440],aria:'R740xd 裡三張推論卡：左邊一張 Tesla T4 拆成外殼、鰭片、電路板三層，上面是另一張完整的 T4；右邊一張 RTX A2000 拆成風扇外殼、鰭片、電路板三層',
+  guide:[],lines:[[[A[0]+31,A[1]+30],[A[0]+31,-330]],[[E[0]+31,E[1]+30],[E[0]+31,-236]]],
+  parts:[
+  {v:[0,0,0],g:at(A,brk(0,0,0,30)+bx(0,0,0,L,B,2.6,K.pcbg,{t:t4p})),l:['T4 電路板','晶片旁邊圍一圈，共 16GB',[0,0,0],[20,506],'s',1],a:[A[0]-26,A[1]+33]},
+  {v:[0,0,107],g:at(A,bx(4,3,110,L-8,B-6,15,K.gold,{t:Ln(rep(37,i=>`M${3+i*3} 1V${B-7}`),'#6d5320',1.4),l:Ln(rep(37,i=>`M${3+i*3} 0V15`),'#6d5320',1.4),r:Rc(0,0,B-6,15,'#8f6f28')})),l:['被動鰭片','沒有風扇，靠伺服器吹',[0,0,0],[20,356],'s'],a:[A[0]-32,A[1]-89]},
+  {v:[0,0,191],g:at(A,bx(0,0,205,L,B,7,BL,{t:T4T,l:Rc(4,1.6,L-8,3.8,'#173fb3')})),l:['外殼','',[0,0,0],[20,266],'s'],a:[A[0]-36,A[1]-179]},
+  {v:[0,0,294],g:at(A,brk(0,0,330,30)+bx(0,0,330,L,B,2.6,K.pcbg)+bx(0,0,332.6,L,B,18,BL,{t:T4T,l:Ln(rep(39,i=>`M${3+i*3} 5V17`),'#d0d5e0',1.2)+Rc(0,0,L,4,'#1f4fd6'),r:Ln(rep(15,i=>`M${3+i*3} 3V16`),'#9db8ff',1.2)})),l:['第二張 T4','一樣的，不用拆兩次',[0,0,0],[20,118],'s'],a:[A[0]-36,A[1]-311]},
+  {v:[0,0,0],g:at(E,brk(0,0,0,40)+bx(0,0,0,L,B,2.6,K.pcbg,{t:a2p})),l:['A2000 電路板','半高，正好塞進伺服器',[0,0,0],[514,516],'s',1],a:[E[0]+93,E[1]+62]},
+  {v:[0,0,117],g:at(E,bx(4,3,120,L-8,B-6,20,K.fin,{t:Ln(rep(24,i=>`M${3+i*3} 1V${B-7}`),'#58627c',1.4)+Ln('M4 14H72M4 30H72','#d99a63',3.4)+Rc(76,2,36,B-10,'#58627c','rx="2"'),l:Ln(rep(24,i=>`M${3+i*3} 0V20`),'#58627c',1.4),r:Rc(0,0,B-6,20,'#747e97')})),l:['散熱鰭片','銅導管把熱帶開',[0,0,0],[514,386],'s'],a:[E[0]+91,E[1]-66]},
+  {v:[0,0,232],g:at(E,bx(0,0,235,L,B,22,GR,{t:Rc(2,2,L-4,B-4,'#17693c','rx="2" stroke="#5fe09a" stroke-width=".7"')+Tx(12,24,12,'RTX','#fff')+Tx(12,37,12,'A2000','#fff')+Ci(90,25,21,'#07130c','stroke="#5fe09a" stroke-width="1"')+blades(90,25,19.5,'#2f7a52',13)+Ci(90,25,6.4,'#17693c','stroke="#5fe09a" stroke-width=".8"'),l:Rc(4,4,L-8,14,'#0f4a2a','rx="2"')+Ln(rep(16,i=>`M${10+i*4} 7V15`),'#2fb36b',1.4)})),l:['RTX A2000','一顆小風扇，自己散熱',[0,0,0],[514,262],'s'],a:[E[0]+93,E[1]-184]}]});}
+
+/* 7 DGX Spark ×2：左邊一台拆開，右邊一台維持原樣，中間一條高速線 */
+{const w=120,SP=['#767d92','#3f4556','#292d39'],foam=(W,H)=>perf(0,0,W,H,'#12141c',.75,2.2)+perf(1,1,W-1,H-1,'#9aa1b5',.35,3.1);
+ const rear=Rc(5,6,w-10,27,'#0c0e15','rx="2"')+rep(4,i=>Rc(10+i*8,16,3,8,'#1d2130','stroke="#9aa1b5" stroke-width=".6" rx="1.4"'))+Rc(45,16,12,7,'#1d2130','stroke="#9aa1b5" stroke-width=".6" rx="1"')+Rc(61,13,12,12,'#1d2130','stroke="#9aa1b5" stroke-width=".6" rx="1"')+rep(2,i=>Rc(78+i*17,13,15,11,'#aab2c5','rx="1"')+Rc(80+i*17,15,11,7,'#07080d'));
+ const lf=Rc(4,5,w-8,30,'#1a1d27','rx="3"')+`<g transform="translate(5 7)">${foam(w-10,26)}</g>`;
+ const mem=(x,y)=>Rc(x,y,14,11,'#0b0f1b','stroke="#8f99b0" stroke-width=".5" rx=".8"');
+ const bd=Rc(2,2,w-4,w-4,'#1a1f2e','rx="4" stroke="#4a5472" stroke-width=".8"')+traces(w,w)+Rc(40,34,40,50,'#1c7f8f','rx="2" stroke="#7fe0ee" stroke-width=".7"')+Rc(45,39,30,40,'#c9cfdb','rx="1.5"')+Tx(60,58,9,'GB10','#1c2130',MID)+Tx(60,67,4.6,'NVIDIA','#3f7d12',MID)+[0,1,2,3].map(i=>mem(22,33+i*13)+mem(84,33+i*13)).join('')+chokes(20,92,12,7,0)+caps(22,102,12,7,0)+Rc(78,8,26,18,'#0b0f1b','stroke="#c9a84a" stroke-width=".9" rx="1"')+Tx(91,19.5,7,'CX-7','#e6c56a',MID)+rep(4,i=>Rc(12+i*15,8,11,10,'#aab2c5','rx="1"'))+[[8,8],[112,112],[8,112],[112,30]].map(a=>screw(...a,1.9)).join('');
+ const blow=(x,y)=>cyl(x,y,178,27,15,K.black,Ci(0,0,23,'#07090f','stroke="#59607a" stroke-width=".8"')+blades(0,0,21.5,'#59607a',19)+Ci(0,0,8,'#1c2130','stroke="#8f99b0" stroke-width=".7"'));
+ const OB=[214,12];
+ XV.push({s:1,o:[222,402],aria:'兩台 DGX Spark：左邊一台拆成上蓋、雙風扇散熱模組、裝著 GB10 晶片的電路板、SSD、底板與底蓋；右邊一台完整，兩台用一條 ConnectX-7 高速線直接對接',
+  guide:[[[60,60,0],[60,60,280]]],
+  parts:[
+  {g:`<g transform="translate(${OB[0]} ${OB[1]})">${bx(0,0,0,w,w,40,SP,{l:lf,r:rear,t:Rc(5,5,w-10,w-10,'none','rx="4" stroke="#fff" stroke-opacity=".16" stroke-width=".8"')+Tx(16,106,9,'DGX SPARK','#c9d2ea')+Rc(84,100,20,3.4,'#76d02b','rx="1.7"')})}</g>`,l:['第二台','一模一樣',[0,0,0],[556,496],'s'],a:[OB[0]+88,OB[1]+63]},
+  {v:[0,0,-99],g:bx(0,0,0,w,w,5,SP,{t:Rc(10,10,w-20,w-20,'#5a6176','rx="5" stroke="#9aa1b5" stroke-width=".7"')+Rc(38,38,44,44,'#12141c','rx="3" opacity=".75"')+rep(4,i=>Ln(`M${18+i*28} 16H${32+i*28}`,'#292d39',2.4))}),l:['底蓋','',[8,112,3],[20,496],'s']},
+  {v:[0,0,-62],g:bx(2,2,42,w-4,w-4,4,K.alu,{t:Rc(5,5,w-14,w-14,'#838ca5','rx="3"')+Rc(16,62,54,28,'#141824','rx="2"')+[[10,10],[106,10],[10,106],[106,106]].map(a=>screw(...a,2)).join('')})+bx(20,68,47,44,19,2.6,K.pcbk,{t:Rc(3,3,12,13,'#0b0f1b','stroke="#8f99b0" stroke-width=".5"')+Rc(18,3,16,13,'#e4e8ef')+Ln('M20 7H32M20 11H29','#5b6890',1.1)+Rc(41,2,2,15,'#c9a84a')}),l:['1TB SSD','M.2 2242 短卡',[24,84,50],[20,402],'s']},
+  {v:[0,0,-12],g:bx(0,0,96,w,w,3,K.pcbk,{t:bd,r:rep(2,i=>Rc(80+i*17,-6,14,8,'#aab2c5','rx="1"'))}),l:['GB10＋128GB','記憶體圍著晶片一圈',[44,74,99],[20,306],'s',1]},
+  {v:[0,0,58],g:bx(6,6,172,w-12,36,24,K.fin,{l:Ln(rep(35,i=>`M${3+i*3} 0V24`),'#58627c',1.2),r:Ln(rep(11,i=>`M${3+i*3} 0V24`),'#4a546e',1.2),t:Rc(3,3,w-18,30,'#23283a','rx="2"')+Ln('M10 10H98M10 18H98M10 26H98','#d99a63',3)})+blow(33,80)+blow(88,80),l:['雙風扇散熱模組','',[112,34,196],[372,196],'s']},
+  {v:[0,0,165],g:bx(0,0,269,w,w,40,SP,{l:lf,r:rear,t:Rc(5,5,w-10,w-10,'none','rx="4" stroke="#fff" stroke-opacity=".16" stroke-width=".8"')+Tx(16,106,9,'DGX SPARK','#c9d2ea')+Rc(84,100,20,3.4,'#76d02b','rx="1.7"')}),l:['機殼','巴掌大',[14,118,298],[20,140],'s']},
+  {g:'',l:['ConnectX-7 直連','中間不經過交換器',[0,0,0],[436,290],'s',1],a:[222,-62]}],
+  over:rep(2,i=>`<path d="M92 -34C140 -58 210 -78 262 -52S340 36 296 62" fill="none" stroke="${i?'#ff5a36':'#0a0e1b'}" stroke-width="${i?3.4:7}" stroke-linecap="round"/>`)});}
+/* 把 XV 畫成 SVG：零件依序疊、標籤用引線拉到兩側。畫面縮得越小、標籤字放得越大；太小就不顯示小字說明 */
+const xvBox=document.querySelector('#compute .xv');
+const pv=v=>P3(v[0],v[1],v[2]);
+xvBox.innerHTML=XV.map((n,i)=>`<svg viewBox="0 0 640 560" role="img" aria-label="${n.aria}"><g class="xt" transform="translate(${n.o[0]} ${n.o[1]}) scale(${n.s})"><g class="xg" fill="none" stroke="#8fa9ff" stroke-width="1" stroke-dasharray="3 4" opacity="0"><path d="${(n.guide||[]).map(g=>'M'+g.map(p=>pv(p).map(f2).join(' ')).join('L')).join('')+(n.lines||[]).map(g=>'M'+g.map(p=>p.join(' ')).join('L')).join('')}"/></g>${n.parts.map(p=>`<g class="xp">${p.g}</g>`).join('')}${n.over?`<g class="xo" opacity="0">${n.over}</g>`:''}</g><g class="xl"></g></svg>`).join('');
+/* 引線接在零件的 anchor 上；字寬用中文 1、英數 .66 粗估 */
+const tw=(t,s)=>[...t].reduce((a,c)=>a+(c.charCodeAt()>255?1:.66),0)*s;
+const xvs=[...xvBox.children].map((svg,i)=>{const n=XV[i],m=Math.max(...n.parts.map(p=>p.v?Math.hypot(...pv(p.v)):0))||1;
+ return {svg,x:0,v:0,d:-1,lab:svg.querySelector('.xl'),gd:svg.querySelector('.xg'),ov:svg.querySelector('.xo'),
+  ps:[...svg.querySelectorAll('.xp')].map((g,k)=>{const p=n.parts[k],q=p.v?pv(p.v):[0,0];return {g,q,far:p.ghost?1:Math.hypot(...q)/m,ghost:p.ghost,in:p.in}})}});
+let xvFs=0;
+function xvLabels(){const k=Math.min(xvBox.clientWidth/640,xvBox.clientHeight/560)||1,fs=Math.max(15,Math.min(22,Math.round(12.2/k))),mob=12*k<9.5;
+ if(fs*2+mob===xvFs)return;xvFs=fs*2+mob;xvBox.style.setProperty('--fs',fs+'px');
+ xvs.forEach((o,i)=>{const n=XV[i];o.lab.innerHTML=n.parts.filter(p=>p.l).map(p=>{
+  const [t,sub,at,pos,side,hi]=p.l,a=p.a||pv(at),ax=f2(n.o[0]+a[0]*n.s),ay=f2(n.o[1]+a[1]*n.s),w=Math.max(tw(t,fs),mob||!sub?0:tw(sub,12)),[lx,ly]=pos,y=ly-5;
+  const left=side=='e'||lx<ax-w*.5,x0=side=='e'?lx+7:left?lx+tw(t,fs)+7:lx-7,x1=x0+(left?14:-14);
+  return `<g class="${hi?'hi':''}"><path d="M${f2(x0)} ${y}H${f2(x1)}L${ax} ${ay}"/><circle cx="${ax}" cy="${ay}" r="3"/><text x="${lx}" y="${ly}" text-anchor="${side=='e'?'end':'start'}">${t}</text>${sub&&!mob?`<text class="sb" x="${lx}" y="${ly+17}" text-anchor="${side=='e'?'end':'start'}">${sub}</text>`:''}</g>`}).join('')})}
+xvLabels();addEventListener('resize',xvLabels);
+/* e：0 裝好、1 全開。外層零件先走、裡層後走，所以不會互相穿過去 */
+function xvDraw(o){const e=o.x;if(Math.abs(e-o.d)<.0006)return;o.d=e;const G=.45;
+ o.ps.forEach(p=>{const k=Math.max(0,Math.min(1,e*(1+G)-G*(1-p.far)))+Math.max(0,e-1);p.g.setAttribute('transform',`translate(${f2((k-1)*p.q[0])} ${f2((k-1)*p.q[1])})`);if(p.ghost||p.in)p.g.setAttribute('opacity',f2(p.ghost?1-.7*Math.min(1,k):Math.min(1,k*8)))});
+ const a=Math.max(0,Math.min(1,(e-.72)/.22));o.lab.setAttribute('opacity',f2(a));o.gd.setAttribute('opacity',f2(a*.55));if(o.ov)o.ov.setAttribute('opacity',f2(a))}
+let xvCur=0,xvQ=0;
+xvStep=()=>{const o=xvs[xvCur],t=Math.min(1,.28+xvQ*2.6);
+ if(reduce){o.x=1;o.v=0}else{o.v+=(t-o.x)*.035;o.v*=.82;o.x+=o.v;if(Math.abs(t-o.x)+Math.abs(o.v)<.0008){o.x=t;o.v=0}}
+ xvDraw(o)};
+xvShow=(s,q)=>{const k=Math.max(0,s);xvQ=s<0?-.1:q;if(k!==xvCur||!xvBox.dataset.on){xvBox.dataset.on=1;xvCur=k;xvs.forEach((o,i)=>o.svg.classList.toggle('cur',i===k));if(!reduce){xvs[k].x=0;xvs[k].v=0}xvDraw(xvs[k])}};
+}
+
 const nodes=document.querySelectorAll('#compute .node');
+nodes.forEach((e,i)=>e.onclick=()=>{const c=$('compute');scrollTo({top:c.offsetTop+(c.offsetHeight-innerHeight)*(i+.5)/nodes.length,behavior:reduce?'auto':'smooth'})});
 const $=id=>document.getElementById(id);
 ['nasA','nasB','nasC','sync','warm','snap','links','bak','pend'].forEach(i=>$(i).style.transition='opacity .6s');
 
@@ -578,15 +906,23 @@ function update(){
   const r=c.el.getBoundingClientRect();
   const p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
   const s=r.top>vh*.4?-1:Math.min(c.n-1,Math.floor(p*c.n));
+  if(!reduce)c.wm.style.transform=`translateY(${(-p*22).toFixed(1)}px)`;
+  if(c.id=='compute'){coOn=r.top<vh&&r.bottom>0;xvShow(s,p*c.n-s)}
   if(s===c.step)continue;
+  const fwd=s>c.step;
   c.step=s;
+  {const t=String(s+1).padStart(2,'0');if(c.cn.textContent!==t){c.cn.textContent=t;slide(c.cn,fwd?9:-9,320)}
+   c.fill.style.transform=`scaleX(${(s+1)/c.n})`;c.nx.textContent=s>=c.n-1?'NEXT →':'SCROLL ↓';
+   let k=Math.max(0,s);while(k>0&&!READ[c.id][k])k--;
+   if(k!==c.rk){c.rk=k;c.ro.innerHTML=READ[c.id][k].map(x=>`<div><small>${x[0]}</small><b>${x[1]}${x[2]?`<u>${x[2]}</u>`:''}</b></div>`).join('');if(s>=0)[...c.ro.children].forEach(d=>slide(d,fwd?8:-8,360))}
+   c.ro.style.opacity=s<0?0:1;place(c)}
   c.feats.forEach((e,i)=>{e.classList.toggle('on',i<=s);e.classList.toggle('past',i<s);e.classList.toggle('old',i<s-2)});
   c.dots.forEach((e,i)=>e.classList.toggle('on',i<=s));
   if(c.id=='explode')exStep=s;
   if(c.id=='rack'){rackStep=s;rdot.style.top=s<0?'-20px':(['14%','32%','50%','23%','78%'][s]);$('links').style.opacity=s>=2?1:0;$('bak').style.opacity=s>=3?1:0;$('pend').style.opacity=s>=4?1:.16}
   if(c.id=='nas'){$('nasA').style.opacity=s>=0?1:.15;$('nasB').style.opacity=s>=1?1:.15;$('sync').style.opacity=s>=2?1:0;$('nasC').style.opacity=s>=3?1:.15;$('warm').style.opacity=s>=3?1:0;$('snap').style.opacity=s>=4?1:0}
   if(c.id=='net')for(let k=0;k<c.n;k++)$('netart').classList.toggle('s'+k,s>=k);
-  if(c.id=='compute')nodes.forEach((e,i)=>{e.classList.toggle('on',i<=s);e.classList.toggle('cur',i===s)});
+  if(c.id=='compute')nodes.forEach((e,i)=>{e.classList.toggle('on',i<=s);e.classList.toggle('cur',i===s);e.setAttribute('aria-current',i===s?'step':'false')});
  }
 }
 function tick(){
@@ -611,6 +947,7 @@ function tick(){
  spin.style.transform=`rotate(${reduce?0:(p*25).toFixed(2)}deg)`;spin.style.transformOrigin='400px 400px';
  iso.style.transform=`translateY(${(acc*K*S*.45).toFixed(1)}px) rotateX(60deg) rotateZ(${es.r.toFixed(2)}deg) scale3d(${S},${S},${S})`;
  lys.forEach((l,i)=>{l.style.transform=`translateZ(${z[i].toFixed(1)}px) rotateZ(${(lift[i]*(i%2?6:-6)).toFixed(2)}deg)`});}
+ if(coOn)xvStep();
  requestAnimationFrame(tick);
 }
 addEventListener('scroll',update,{passive:true});addEventListener('resize',()=>{fit();update()});
